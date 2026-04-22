@@ -1,0 +1,3555 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard BPO Executivo</title>
+  <style>
+    :root {
+      --bg: #041615;
+      --bg-2: #06211f;
+      --surface: rgba(6, 33, 31, 0.82);
+      --surface-strong: rgba(8, 43, 40, 0.94);
+      --card: rgba(6, 36, 34, 0.88);
+      --line: rgba(33, 205, 198, 0.13);
+      --line-strong: rgba(33, 205, 198, 0.24);
+      --ink: #ecfffb;
+      --muted: #8cb9b2;
+      --accent: #17c7c2;
+      --accent-soft: rgba(23, 199, 194, 0.16);
+      --accent-deep: #0fb3ae;
+      --blue: #7fe6e1;
+      --blue-soft: rgba(127, 230, 225, 0.14);
+      --sand: rgba(255, 255, 255, 0.05);
+      --amber-soft: rgba(220, 170, 84, 0.16);
+      --amber-text: #f0c679;
+      --tag-soft: rgba(255, 255, 255, 0.08);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.26);
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --sidebar-width: 360px;
+      --font-sans: "Avenir Next", "Helvetica Neue", "Segoe UI", sans-serif;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background:
+        linear-gradient(135deg, rgba(2, 14, 13, 0.95), rgba(4, 31, 29, 0.94)),
+        url("assets/beone-bg-01.png") center/cover fixed no-repeat;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.75), transparent 92%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(23, 199, 194, 0.14), transparent 22%),
+        radial-gradient(circle at 82% 14%, rgba(23, 199, 194, 0.16), transparent 18%),
+        linear-gradient(180deg, rgba(4, 22, 21, 0.25), rgba(4, 22, 21, 0.38)),
+        url("assets/beone-bg-02.png") center/cover no-repeat;
+      opacity: 0.22;
+      mix-blend-mode: screen;
+    }
+
+    .page-shell {
+      width: min(1440px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 36px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    .hero-card,
+    .hero-note {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      background: linear-gradient(180deg, rgba(5, 30, 28, 0.88), rgba(8, 42, 39, 0.8));
+      backdrop-filter: blur(18px);
+    }
+
+    .hero-card {
+      padding: 28px 30px;
+    }
+
+    .hero-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .hero-card::after,
+    .hero-note::after {
+      content: "";
+      position: absolute;
+      inset: auto -18% -48% auto;
+      width: 260px;
+      height: 260px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(23, 199, 194, 0.2) 0%, rgba(23, 199, 194, 0) 72%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line);
+      color: var(--accent);
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(29, 159, 120, 0.12);
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+    }
+
+    .hero-title {
+      margin-top: 18px;
+      font-family: var(--font-sans);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      max-width: 13ch;
+    }
+
+    .hero-subtitle {
+      margin-top: 16px;
+      max-width: 64ch;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-brand-mark {
+      position: absolute;
+      right: 24px;
+      bottom: 22px;
+      width: clamp(104px, 13vw, 180px);
+      aspect-ratio: 3141 / 1219;
+      background: url("assets/beone-logo-light.png") center/contain no-repeat;
+      opacity: 0.16;
+      pointer-events: none;
+      filter: saturate(1.05);
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      font-size: 0.92rem;
+    }
+
+    .hero-note {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 24px 26px;
+      background:
+        linear-gradient(180deg, rgba(8, 48, 44, 0.92), rgba(8, 34, 31, 0.85)),
+        url("assets/beone-bg-02.png") center/cover no-repeat;
+    }
+
+    .hero-note-title {
+      font-size: 1.14rem;
+      margin-top: 6px;
+    }
+
+    .hero-note-main {
+      margin-top: 12px;
+      font-size: clamp(3rem, 5vw, 4.3rem);
+      line-height: 0.95;
+      letter-spacing: -0.07em;
+      font-weight: 700;
+      color: var(--accent-deep);
+    }
+
+    .hero-note-caption {
+      margin-top: 10px;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 0.92rem;
+    }
+
+    .hero-note .note-stat {
+      margin-top: 24px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .note-stat-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 0.96rem;
+    }
+
+    .note-stat-row strong {
+      font-size: 1.02rem;
+    }
+
+    .dashboard-shell {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .dashboard-main {
+      display: grid;
+      gap: 22px;
+    }
+
+    .section-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      background: linear-gradient(180deg, rgba(6, 33, 31, 0.92), rgba(7, 42, 39, 0.84));
+      backdrop-filter: blur(18px);
+      padding: 24px;
+      animation: rise-in 0.7s ease both;
+    }
+
+    .section-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(23, 199, 194, 0.72), transparent);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading {
+      display: grid;
+      gap: 7px;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+
+    .section-title {
+      font-size: clamp(1.2rem, 1.8vw, 1.65rem);
+      letter-spacing: -0.03em;
+    }
+
+    .section-text {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.96rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .kpi-card {
+      position: relative;
+      padding: 18px 18px 20px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(23, 199, 194, 0.12);
+      background: var(--card);
+      overflow: hidden;
+      min-height: 188px;
+      display: grid;
+      grid-template-rows: auto auto auto 1fr;
+      gap: 10px;
+    }
+
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -24px -42px auto;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(23, 199, 194, 0.16), transparent 70%);
+    }
+
+    .kpi-card.is-highlight {
+      background: linear-gradient(180deg, rgba(19, 83, 81, 0.98), rgba(11, 60, 57, 0.92));
+      color: var(--blue);
+    }
+
+    .kpi-card-head {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .kpi-label {
+      font-size: 0.98rem;
+      color: inherit;
+      opacity: 0.88;
+      margin-bottom: 0;
+    }
+
+    .kpi-cue {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-size: 0.79rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .kpi-cue.tone-fixed {
+      color: #d8f3ef;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .kpi-cue.tone-scale {
+      color: #9af4f0;
+      background: rgba(23, 199, 194, 0.14);
+      border-color: rgba(23, 199, 194, 0.24);
+    }
+
+    .kpi-cue.tone-critical {
+      color: var(--amber-text);
+      background: rgba(220, 170, 84, 0.16);
+      border-color: rgba(220, 170, 84, 0.2);
+    }
+
+    .kpi-value {
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      line-height: 1;
+      letter-spacing: -0.05em;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .kpi-detail {
+      position: relative;
+      z-index: 1;
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: none;
+      line-height: 1.45;
+    }
+
+    .kpi-card.is-highlight .kpi-detail {
+      color: rgba(224, 255, 251, 0.82);
+    }
+
+    .kpi-support {
+      position: relative;
+      z-index: 1;
+      align-self: end;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .kpi-card.is-highlight .kpi-support {
+      color: rgba(224, 255, 251, 0.74);
+      border-top-color: rgba(157, 250, 244, 0.12);
+    }
+
+    .metric-stack {
+      display: grid;
+      gap: 4px;
+    }
+
+    .metric-note {
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(5, 28, 27, 0.68);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 860px;
+    }
+
+    thead th {
+      padding: 16px 18px;
+      text-align: left;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(8, 50, 47, 0.9);
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      font-size: 1rem;
+    }
+
+    tbody tr {
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    tbody tr:hover {
+      background: rgba(23, 199, 194, 0.05);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .period-cell {
+      display: grid;
+      gap: 4px;
+    }
+
+    .period-cell strong {
+      font-size: 1.05rem;
+    }
+
+    .period-cell span {
+      color: var(--muted);
+    }
+
+    .money-strong {
+      font-weight: 700;
+    }
+
+    .money-accent {
+      color: var(--accent-deep);
+      font-weight: 700;
+    }
+
+    .focus-tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .focus-tag.tone-neutral {
+      background: rgba(255, 255, 255, 0.08);
+      color: #cfe6e2;
+    }
+
+    .focus-tag.tone-amber {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+    }
+
+    .focus-tag.tone-blue {
+      background: var(--blue-soft);
+      color: #a8f7f3;
+    }
+
+    .focus-tag.tone-green {
+      background: var(--accent-soft);
+      color: #9af4f0;
+    }
+
+    .insights-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.9fr);
+      gap: 22px;
+    }
+
+    .executive-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .signal-card {
+      position: relative;
+      display: grid;
+      gap: 10px;
+      padding: 18px;
+      min-height: 164px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(23, 199, 194, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+    }
+
+    .signal-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -18px -28px auto;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(23, 199, 194, 0.14), transparent 72%);
+    }
+
+    .signal-card.is-critical {
+      background: linear-gradient(180deg, rgba(47, 36, 19, 0.56), rgba(31, 26, 17, 0.3));
+      border-color: rgba(220, 170, 84, 0.16);
+    }
+
+    .signal-card.is-scale {
+      background: linear-gradient(180deg, rgba(8, 53, 50, 0.74), rgba(7, 38, 36, 0.4));
+    }
+
+    .signal-eyebrow {
+      font-size: 0.76rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .signal-value {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(1.7rem, 2.5vw, 2.2rem);
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+      font-weight: 700;
+    }
+
+    .signal-detail {
+      position: relative;
+      z-index: 1;
+      color: var(--ink);
+      line-height: 1.45;
+      font-size: 0.95rem;
+    }
+
+    .signal-meta {
+      position: relative;
+      z-index: 1;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.5;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      align-self: end;
+    }
+
+    .roadmap-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .roadmap-item {
+      display: grid;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .roadmap-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .roadmap-stage {
+      display: grid;
+      gap: 4px;
+    }
+
+    .roadmap-stage strong {
+      font-size: 1rem;
+    }
+
+    .roadmap-stage span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .roadmap-impact {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .roadmap-impact.is-start {
+      color: #d8f3ef;
+    }
+
+    .roadmap-impact.is-scale {
+      color: #9af4f0;
+      background: rgba(23, 199, 194, 0.14);
+      border-color: rgba(23, 199, 194, 0.24);
+    }
+
+    .roadmap-impact.is-jump {
+      color: var(--amber-text);
+      background: rgba(220, 170, 84, 0.14);
+      border-color: rgba(220, 170, 84, 0.22);
+    }
+
+    .roadmap-metrics {
+      display: grid;
+      gap: 8px;
+    }
+
+    .roadmap-metrics strong {
+      font-size: 0.98rem;
+    }
+
+    .roadmap-meta {
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .chart-card {
+      padding-bottom: 18px;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-bottom: 12px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+
+    .chart-frame {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background:
+        linear-gradient(180deg, rgba(6, 30, 29, 0.94), rgba(8, 37, 35, 0.9)),
+        linear-gradient(90deg, rgba(23, 199, 194, 0.06), transparent 30%);
+      padding: 14px 14px 10px;
+    }
+
+    .chart-note {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 3;
+      min-width: 232px;
+      max-width: 260px;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(127, 230, 225, 0.18);
+      background: rgba(4, 20, 19, 0.96);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.34);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, calc(-100% - 16px));
+      transition: opacity 0.18s ease;
+    }
+
+    .chart-tooltip.is-visible {
+      opacity: 1;
+    }
+
+    .chart-tooltip-title {
+      display: grid;
+      gap: 3px;
+    }
+
+    .chart-tooltip-title strong {
+      font-size: 0.98rem;
+    }
+
+    .chart-tooltip-title span {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .chart-tooltip-grid {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .chart-tooltip-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .chart-tooltip-row strong {
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .chart-stage-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stage-chip {
+      display: grid;
+      gap: 6px;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .stage-chip strong {
+      font-size: 0.92rem;
+    }
+
+    .stage-chip span {
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    .stage-chip.is-scale {
+      background: rgba(23, 199, 194, 0.1);
+      border-color: rgba(23, 199, 194, 0.22);
+    }
+
+    .stage-chip.is-jump {
+      background: rgba(220, 170, 84, 0.1);
+      border-color: rgba(220, 170, 84, 0.2);
+    }
+
+    .mini-grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    .reinvestment-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .reinvestment-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 0 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 1rem;
+    }
+
+    .reinvestment-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .reinvestment-row strong {
+      font-size: 1.02rem;
+    }
+
+    .note-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .progress-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .progress-item {
+      display: grid;
+      gap: 8px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .progress-head span:last-child {
+      color: var(--accent-deep);
+    }
+
+    .progress-track {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent) 0%, #25f0e3 100%);
+      width: 0;
+      transition: width 0.5s ease;
+    }
+
+    .action-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .status-chip.is-saved {
+      background: rgba(223, 245, 236, 0.9);
+      color: var(--accent-deep);
+      border-color: rgba(29, 159, 120, 0.22);
+    }
+
+    .status-chip.is-saving,
+    .status-chip.is-dirty {
+      background: rgba(247, 236, 215, 0.9);
+      color: var(--amber-text);
+      border-color: rgba(154, 105, 35, 0.18);
+    }
+
+    .status-chip.is-disabled {
+      background: rgba(239, 239, 239, 0.9);
+      color: var(--muted);
+    }
+
+    button,
+    .file-button {
+      appearance: none;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
+      padding: 11px 14px;
+      font: inherit;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      text-align: center;
+    }
+
+    button:hover,
+    .file-button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(23, 199, 194, 0.46);
+      background: rgba(23, 199, 194, 0.12);
+    }
+
+    button.primary {
+      background: linear-gradient(180deg, #19d2cb, #0fa8a2);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    button.primary:hover {
+      background: linear-gradient(180deg, #26ddd6, #11aca7);
+    }
+
+    button.secondary {
+      background: rgba(127, 230, 225, 0.12);
+      color: var(--blue);
+      border-color: rgba(127, 230, 225, 0.28);
+    }
+
+    button.ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
+    }
+
+    button.dark {
+      background: linear-gradient(180deg, #19d2cb, #0fa8a2);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    button.dark:hover {
+      background: linear-gradient(180deg, #27dbd4, #12ada7);
+    }
+
+    .file-button input {
+      display: none;
+    }
+
+    .editor-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 12, 11, 0.58);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+      z-index: 30;
+    }
+
+    .editor-drawer {
+      position: fixed;
+      inset: 0 0 0 auto;
+      width: min(470px, 100vw);
+      height: 100vh;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      background:
+        linear-gradient(180deg, rgba(4, 23, 22, 0.97), rgba(6, 30, 28, 0.97)),
+        url("assets/beone-bg-02.png") center/cover no-repeat;
+      border-left: 1px solid var(--line);
+      box-shadow: -20px 0 60px rgba(28, 35, 31, 0.16);
+      transform: translateX(100%);
+      transition: transform 0.28s ease;
+      z-index: 40;
+    }
+
+    body.is-editor-open {
+      overflow: hidden;
+    }
+
+    body.is-editor-open .editor-backdrop {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    body.is-editor-open .editor-drawer {
+      transform: translateX(0);
+    }
+
+    .editor-drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 16px;
+      padding: 22px 22px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .editor-drawer-header h2 {
+      font-size: 1.32rem;
+      letter-spacing: -0.03em;
+      margin-top: 6px;
+    }
+
+    .editor-drawer-subtitle {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .editor-drawer-tools {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .editor-feedback {
+      display: grid;
+      gap: 5px;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(23, 199, 194, 0.08);
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .editor-feedback.is-live {
+      border-color: rgba(127, 230, 225, 0.24);
+      box-shadow: 0 0 0 4px rgba(23, 199, 194, 0.08);
+      background: rgba(23, 199, 194, 0.12);
+    }
+
+    .editor-feedback-label {
+      color: var(--accent);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .editor-feedback-text {
+      color: var(--ink);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .editor-drawer-body {
+      overflow: auto;
+      padding: 0 22px 26px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .section-editor {
+      margin-top: 18px;
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+
+    .section-editor summary {
+      cursor: pointer;
+      list-style: none;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    .section-editor summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .section-editor summary::after {
+      content: "Mostrar/ocultar";
+      margin-left: 12px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .editor-grid,
+    .editor-stack {
+      display: grid;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .editor-grid.editor-grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .editor-grid.editor-grid-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .editor-cluster {
+      display: grid;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .editor-cluster.is-wide {
+      grid-column: 1 / -1;
+    }
+
+    .editor-cluster-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .editor-subgrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .editor-subcluster {
+      display: grid;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .editor-subcluster-title {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field.is-wide {
+      grid-column: 1 / -1;
+    }
+
+    .field-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.05);
+      outline: none;
+    }
+
+    .field textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: rgba(29, 159, 120, 0.42);
+      box-shadow: 0 0 0 4px rgba(29, 159, 120, 0.12);
+    }
+
+    .field-compact input,
+    .field-compact select {
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    .readonly-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px dashed var(--line-strong);
+      background: rgba(23, 199, 194, 0.08);
+      font-weight: 700;
+      color: #b6fffb;
+    }
+
+    .quartis-mobile-list {
+      display: none;
+      gap: 14px;
+    }
+
+    .quartil-mobile-card {
+      display: grid;
+      gap: 14px;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .quartil-mobile-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .quartil-mobile-period {
+      display: grid;
+      gap: 4px;
+    }
+
+    .quartil-mobile-period strong {
+      font-size: 1.05rem;
+    }
+
+    .quartil-mobile-period span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .quartil-mobile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .quartil-mobile-stat {
+      display: grid;
+      gap: 5px;
+    }
+
+    .quartil-mobile-stat small {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .quartil-mobile-stat strong {
+      font-size: 0.98rem;
+    }
+
+    .helper-text {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .helper-text.is-wide {
+      grid-column: 1 / -1;
+    }
+
+    .range-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 120px;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .range-row input[type="range"] {
+      padding: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      max-width: min(360px, calc(100% - 24px));
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(24, 30, 26, 0.92);
+      color: #fff;
+      box-shadow: 0 12px 34px rgba(24, 30, 26, 0.22);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 20;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes rise-in {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 1180px) {
+      .hero,
+      .dashboard-shell,
+      .insights-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        gap: 18px;
+      }
+
+      .hero-card {
+        min-height: 0;
+      }
+    }
+
+    @media (max-width: 880px) {
+      .page-shell {
+        width: min(100% - 20px, 1440px);
+        padding-top: 20px;
+      }
+
+      .kpi-grid,
+      .executive-grid,
+      .roadmap-strip,
+      .chart-stage-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-title {
+        font-size: clamp(2rem, 7vw, 2.8rem);
+      }
+
+      .hero-subtitle {
+        max-width: 52ch;
+      }
+
+      .table-wrap {
+        display: none;
+      }
+
+      .quartis-mobile-list {
+        display: grid;
+      }
+
+      .editor-grid.editor-grid-2,
+      .editor-grid.editor-grid-4,
+      .editor-subgrid,
+      .range-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page-shell {
+        width: calc(100% - 16px);
+        padding-top: 16px;
+        padding-bottom: 24px;
+      }
+
+      .kpi-grid,
+      .executive-grid,
+      .roadmap-strip,
+      .chart-stage-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card,
+      .hero-note,
+      .section-card {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .hero-title {
+        max-width: none;
+        font-size: clamp(1.8rem, 9vw, 2.45rem);
+      }
+
+      .reinvestment-row,
+      .progress-head,
+      .section-header,
+      .hero-topbar {
+        flex-direction: column;
+        align-items: start;
+      }
+
+      .hero-actions {
+        justify-content: flex-start;
+        width: 100%;
+      }
+
+      .hero-actions .status-chip,
+      .hero-actions button {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero-meta {
+        gap: 10px;
+      }
+
+      .meta-chip {
+        width: 100%;
+      }
+
+      .quartil-mobile-head {
+        flex-direction: column;
+      }
+
+      .quartil-mobile-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-brand-mark {
+        display: none;
+      }
+
+      .editor-drawer {
+        width: 100vw;
+      }
+
+      .editor-drawer-header,
+      .editor-drawer-tools,
+      .editor-drawer-body {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <section class="hero-card">
+        <div class="hero-topbar">
+          <div class="eyebrow">
+            <span class="dot" aria-hidden="true"></span>
+            <span id="heroEyebrow">Dashboard executivo</span>
+          </div>
+          <div class="hero-actions">
+            <div class="status-chip is-saved" id="storageStatus">salvo automaticamente</div>
+            <button class="dark" id="toggleEditorBtn" type="button">Editar dashboard</button>
+          </div>
+        </div>
+        <h1 class="hero-title" id="heroTitle">Situação atual</h1>
+        <p class="hero-subtitle" id="heroSubtitle">Visão consolidada do faturamento atual, planejamento por quartil e evolução até a meta final.</p>
+        <div class="hero-meta">
+          <div class="meta-chip" id="heroDate">Data-base: 16/04/2026</div>
+          <div class="meta-chip" id="heroGoal">Meta final: R$ 300 mil</div>
+          <div class="meta-chip" id="heroCurrent">Atual: R$ 30 mil</div>
+        </div>
+        <div class="hero-brand-mark" aria-hidden="true"></div>
+      </section>
+
+      <aside class="hero-note">
+        <div>
+          <div class="section-kicker">Meta 2026</div>
+          <h2 class="hero-note-title">Performance da meta</h2>
+          <div class="hero-note-main" id="noteProgressNow">10%</div>
+          <div class="hero-note-caption">percentual do objetivo final alcançado no estágio atual</div>
+        </div>
+
+        <div class="note-stat">
+          <div class="note-stat-row">
+            <span>Meta de faturamento</span>
+            <strong id="noteGoalValue">R$ 300 mil</strong>
+          </div>
+          <div class="note-stat-row">
+            <span>Prazo</span>
+            <strong id="noteGoalDate">31/12/2026</strong>
+          </div>
+          <div class="note-stat-row">
+            <span>Gap até a meta</span>
+            <strong id="noteGapValue">R$ 270 mil</strong>
+          </div>
+        </div>
+      </aside>
+    </header>
+
+    <div class="dashboard-shell">
+      <main class="dashboard-main">
+        <section class="section-card">
+          <div class="section-header">
+            <div class="section-heading">
+              <div class="section-kicker">Resumo</div>
+              <h2 class="section-title">Indicadores-chave</h2>
+              <p class="section-text" id="kpiSummary">Leitura instantânea da estrutura atual, da base fixa e da rampa de escala.</p>
+            </div>
+          </div>
+          <div class="kpi-grid" id="kpiGrid"></div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-header">
+            <div class="section-heading">
+              <div class="section-kicker">Leitura executiva</div>
+              <h2 class="section-title">O que realmente move a meta</h2>
+              <p class="section-text" id="executiveSummary">A leitura executiva destaca dependência atual, ponto de virada e maior salto entre marcos.</p>
+            </div>
+          </div>
+          <div class="executive-grid" id="executiveInsightsGrid"></div>
+          <div class="roadmap-strip" id="roadmapStrip"></div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-header">
+            <div class="section-heading">
+              <div class="section-kicker">Planejamento</div>
+              <h2 class="section-title">Planejamento por quartil</h2>
+              <p class="section-text" id="planningSummary">Separação entre receita fixa e receita escalável ao longo da jornada.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Período</th>
+                  <th>Consultoria</th>
+                  <th>BPO / Tech</th>
+                  <th>Total Mês</th>
+                  <th>Clientes BPO</th>
+                  <th>Foco principal</th>
+                </tr>
+              </thead>
+              <tbody id="quartisTableBody"></tbody>
+            </table>
+          </div>
+          <div class="quartis-mobile-list" id="quartisMobileList"></div>
+        </section>
+
+        <section class="insights-grid">
+          <article class="section-card chart-card">
+            <div class="section-header">
+              <div class="section-heading">
+                <div class="section-kicker">Crescimento</div>
+                <h2 class="section-title">Curva de crescimento</h2>
+                <p class="section-text" id="chartSummary">A curva separa a base fixa da rampa escalável do BPO.</p>
+              </div>
+            </div>
+
+            <div class="chart-legend">
+              <div class="legend-item">
+                <span class="legend-swatch" style="background:#415957;"></span>
+                <span>Consultoria fixa</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-swatch" style="background:#17c7c2;"></span>
+                <span>BPO / Tech</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-swatch" style="background:#9dfaf4;"></span>
+                <span>Total do marco</span>
+              </div>
+            </div>
+
+            <div class="chart-frame">
+              <div class="chart-tooltip" id="chartTooltip" aria-hidden="true"></div>
+              <div id="growthChart"></div>
+            </div>
+            <div class="chart-stage-strip" id="chartStageStrip"></div>
+            <p class="chart-note" id="chartNote">Passe o mouse sobre cada marco para ver composição e impacto.</p>
+          </article>
+
+          <div class="mini-grid">
+            <article class="section-card">
+              <div class="section-header">
+                <div class="section-heading">
+                  <div class="section-kicker">Reinvestimento</div>
+                  <h2 class="section-title">Reinvestimento mensal</h2>
+                  <p class="section-text" id="reinvestmentSummary">Faixas calculadas a partir da receita BPO de cada etapa vinculada.</p>
+                </div>
+              </div>
+              <div class="reinvestment-list" id="reinvestmentList"></div>
+              <p class="note-box" id="reinvestmentNote">Consultoria (R$29k) cobre sua operação pessoal. Excedente do BPO vai para equipe + ferramentas.</p>
+            </article>
+
+            <article class="section-card">
+              <div class="section-header">
+                <div class="section-heading">
+                  <div class="section-kicker">Meta</div>
+                  <h2 class="section-title">Progresso para a meta</h2>
+                  <p class="section-text" id="progressSummary">Cada barra mostra o avanço acumulado previsto por marco.</p>
+                </div>
+              </div>
+              <div class="progress-list" id="progressList"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="editor-backdrop" id="editorBackdrop"></div>
+  <aside class="editor-drawer" id="editorDrawer" aria-hidden="true">
+    <div class="editor-drawer-header">
+      <div>
+        <div class="section-kicker">Edição</div>
+        <h2>Editar dashboard</h2>
+        <p class="editor-drawer-subtitle">Altere os drivers financeiros e o dashboard recalcula automaticamente faturamento, progresso, quartis e reinvestimento.</p>
+      </div>
+      <button class="ghost" id="closeEditorBtn" type="button">Fechar</button>
+    </div>
+
+    <div class="editor-drawer-tools">
+      <div class="action-toolbar">
+        <button class="secondary" id="exportBtn" type="button">Exportar JSON</button>
+        <label class="file-button" for="importInput">Importar JSON
+          <input id="importInput" type="file" accept="application/json">
+        </label>
+        <button id="resetBtn" type="button">Restaurar padrão</button>
+      </div>
+      <div class="editor-feedback" id="editorFeedback">
+        <div class="editor-feedback-label">Feedback da edição</div>
+        <div class="editor-feedback-text" id="editorFeedbackText">Os drivers do negócio alimentam automaticamente KPIs, curva, progresso e reinvestimento.</div>
+      </div>
+    </div>
+
+    <div class="editor-drawer-body">
+      <details class="section-editor" open>
+        <summary>Configurações gerais</summary>
+        <div class="editor-grid editor-grid-2" id="metadataEditor"></div>
+      </details>
+
+      <details class="section-editor" open>
+        <summary>Motor financeiro</summary>
+        <div class="editor-grid editor-grid-2" id="engineEditor"></div>
+      </details>
+
+      <details class="section-editor" open>
+        <summary>Planejamento por quartil</summary>
+        <div class="editor-stack" id="quartisEditor"></div>
+      </details>
+
+      <details class="section-editor" open>
+        <summary>Reinvestimento automático</summary>
+        <div class="editor-stack" id="reinvestmentEditor"></div>
+      </details>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script id="default-data" type="application/json">
+    {
+      "metadata": {
+        "dashboardEyebrow": "BPO + Tecnologia",
+        "title": "Planejamento executivo de crescimento",
+        "subtitle": "Visão consolidada do faturamento atual, planejamento por quartil e evolução até a meta final.",
+        "snapshotDate": "16/04/2026",
+        "goalDisplay": "R$ 300 mil",
+        "goalDate": "31/12/2026",
+        "premise": "",
+        "chartNote": "",
+        "footerNote": ""
+      },
+      "engine": {
+        "consultingFixed": 29000,
+        "goalRevenue": 300000,
+        "stages": [
+          {
+            "id": "current",
+            "periodLabel": "Atual",
+            "periodMonth": "Abr/2026",
+            "clientCount": 1,
+            "clientLabel": "1",
+            "avgTicket": 1000,
+            "focus": "Estruturação",
+            "tone": "neutral"
+          },
+          {
+            "id": "q2",
+            "periodLabel": "Q2 - Fim",
+            "periodMonth": "Jun/2026",
+            "clientCount": 5,
+            "clientLabel": "5-7",
+            "avgTicket": 4200,
+            "focus": "Validar oferta BPO",
+            "tone": "amber"
+          },
+          {
+            "id": "q3",
+            "periodLabel": "Q3 - Fim",
+            "periodMonth": "Set/2026",
+            "clientCount": 15,
+            "clientLabel": "15-20",
+            "avgTicket": 4733.3333,
+            "focus": "Contratar equipe",
+            "tone": "blue"
+          },
+          {
+            "id": "q4",
+            "periodLabel": "Q4 - Fim",
+            "periodMonth": "Dez/2026",
+            "clientCount": 50,
+            "clientLabel": "50-70",
+            "avgTicket": 5420,
+            "focus": "Escala plena",
+            "tone": "green"
+          }
+        ]
+      },
+      "reinvestmentSettings": [
+        {
+          "stageId": "q2",
+          "period": "Abr-Jun (Q2)",
+          "minPercent": 23.8095,
+          "maxPercent": 71.4286
+        },
+        {
+          "stageId": "q3",
+          "period": "Jul-Set (Q3)",
+          "minPercent": 35.2113,
+          "maxPercent": 70.4225
+        },
+        {
+          "stageId": "q4",
+          "period": "Out-Dez (Q4)",
+          "minPercent": 29.52,
+          "maxPercent": 55.35
+        }
+      ],
+      "cards": [
+        {
+          "label": "Faturamento atual",
+          "display": "R$ 30k",
+          "detail": "por mês",
+          "tone": "default"
+        },
+        {
+          "label": "Consultoria (fixo)",
+          "display": "R$ 29k",
+          "detail": "agenda cheia - não escala",
+          "tone": "default"
+        },
+        {
+          "label": "BPO atual",
+          "display": "R$ 1k",
+          "detail": "1 cliente - base inicial",
+          "tone": "default"
+        },
+        {
+          "label": "Meta final",
+          "display": "R$ 300k",
+          "detail": "até 31/12/2026",
+          "tone": "highlight"
+        }
+      ],
+      "quartis": [
+        {
+          "periodLabel": "Atual",
+          "periodMonth": "Abr/2026",
+          "consultoria": 29000,
+          "bpoTech": 1000,
+          "totalMes": 30000,
+          "clientesBpo": "1",
+          "foco": "Estruturação",
+          "tone": "neutral"
+        },
+        {
+          "periodLabel": "Q2 - Fim",
+          "periodMonth": "Jun/2026",
+          "consultoria": 29000,
+          "bpoTech": 21000,
+          "totalMes": 50000,
+          "clientesBpo": "5-7",
+          "foco": "Validar oferta BPO",
+          "tone": "amber"
+        },
+        {
+          "periodLabel": "Q3 - Fim",
+          "periodMonth": "Set/2026",
+          "consultoria": 29000,
+          "bpoTech": 71000,
+          "totalMes": 100000,
+          "clientesBpo": "15-20",
+          "foco": "Contratar equipe",
+          "tone": "blue"
+        },
+        {
+          "periodLabel": "Q4 - Fim",
+          "periodMonth": "Dez/2026",
+          "consultoria": 29000,
+          "bpoTech": 271000,
+          "totalMes": 300000,
+          "clientesBpo": "50-70",
+          "foco": "Escala plena",
+          "tone": "green"
+        }
+      ],
+      "reinvestment": [
+        {
+          "period": "Abr-Jun (Q2)",
+          "display": "R$ 5-15k/mês"
+        },
+        {
+          "period": "Jul-Set (Q3)",
+          "display": "R$ 25-50k/mês"
+        },
+        {
+          "period": "Out-Dez (Q4)",
+          "display": "R$ 80-150k/mês"
+        }
+      ],
+      "reinvestmentNote": "Consultoria (R$29k) cobre sua operação pessoal. Excedente do BPO vai para equipe + ferramentas.",
+      "progress": [
+        {
+          "label": "Hoje",
+          "percent": 10
+        },
+        {
+          "label": "Meta Q2 (Jun)",
+          "percent": 17
+        },
+        {
+          "label": "Meta Q3 (Set)",
+          "percent": 33
+        },
+        {
+          "label": "Meta Q4 (Dez)",
+          "percent": 100
+        }
+      ]
+    }
+  </script>
+
+  <script>
+    const STORAGE_KEY = "dashboard-bpo-editavel-state";
+    const DEFAULT_DATA = JSON.parse(document.getElementById("default-data").textContent);
+
+    const dom = {
+      heroEyebrow: document.getElementById("heroEyebrow"),
+      heroTitle: document.getElementById("heroTitle"),
+      heroSubtitle: document.getElementById("heroSubtitle"),
+      heroDate: document.getElementById("heroDate"),
+      heroGoal: document.getElementById("heroGoal"),
+      heroCurrent: document.getElementById("heroCurrent"),
+      noteGoalValue: document.getElementById("noteGoalValue"),
+      noteGoalDate: document.getElementById("noteGoalDate"),
+      noteProgressNow: document.getElementById("noteProgressNow"),
+      noteGapValue: document.getElementById("noteGapValue"),
+      kpiSummary: document.getElementById("kpiSummary"),
+      executiveSummary: document.getElementById("executiveSummary"),
+      planningSummary: document.getElementById("planningSummary"),
+      chartSummary: document.getElementById("chartSummary"),
+      chartNote: document.getElementById("chartNote"),
+      reinvestmentSummary: document.getElementById("reinvestmentSummary"),
+      progressSummary: document.getElementById("progressSummary"),
+      kpiGrid: document.getElementById("kpiGrid"),
+      executiveInsightsGrid: document.getElementById("executiveInsightsGrid"),
+      roadmapStrip: document.getElementById("roadmapStrip"),
+      quartisTableBody: document.getElementById("quartisTableBody"),
+      quartisMobileList: document.getElementById("quartisMobileList"),
+      growthChart: document.getElementById("growthChart"),
+      chartTooltip: document.getElementById("chartTooltip"),
+      chartStageStrip: document.getElementById("chartStageStrip"),
+      reinvestmentList: document.getElementById("reinvestmentList"),
+      reinvestmentNote: document.getElementById("reinvestmentNote"),
+      progressList: document.getElementById("progressList"),
+      metadataEditor: document.getElementById("metadataEditor"),
+      engineEditor: document.getElementById("engineEditor"),
+      quartisEditor: document.getElementById("quartisEditor"),
+      reinvestmentEditor: document.getElementById("reinvestmentEditor"),
+      editorFeedback: document.getElementById("editorFeedback"),
+      editorFeedbackText: document.getElementById("editorFeedbackText"),
+      storageStatus: document.getElementById("storageStatus"),
+      toggleEditorBtn: document.getElementById("toggleEditorBtn"),
+      closeEditorBtn: document.getElementById("closeEditorBtn"),
+      exportBtn: document.getElementById("exportBtn"),
+      resetBtn: document.getElementById("resetBtn"),
+      editorBackdrop: document.getElementById("editorBackdrop"),
+      editorDrawer: document.getElementById("editorDrawer"),
+      importInput: document.getElementById("importInput"),
+      toast: document.getElementById("toast")
+    };
+
+    const Utils = {
+      clone(value) {
+        return JSON.parse(JSON.stringify(value));
+      },
+
+      numberOrZero(value) {
+        const numeric = Number(value);
+        return Number.isFinite(numeric) ? numeric : 0;
+      },
+
+      clamp(value, min, max) {
+        return Math.min(Math.max(value, min), max);
+      },
+
+      roundUp(value, step) {
+        return Math.ceil(value / step) * step;
+      },
+
+      escapeHtml(value) {
+        return String(value)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#39;");
+      },
+
+      setText(target, text) {
+        const element = typeof target === "string" ? document.getElementById(target) : target;
+        if (element) {
+          element.textContent = text;
+        }
+      },
+
+      monthShort(periodMonth) {
+        return String(periodMonth || "").split("/")[0] || "-";
+      },
+
+      inferClientCount(clientLabel, fallbackValue = 0) {
+        const raw = String(clientLabel || "").trim().replace(",", ".");
+        if (!raw) {
+          return this.numberOrZero(fallbackValue);
+        }
+        const rangeMatch = raw.match(/(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)/);
+        if (rangeMatch) {
+          return this.numberOrZero(rangeMatch[1]);
+        }
+        const parsed = Number(raw);
+        return Number.isFinite(parsed) ? parsed : this.numberOrZero(fallbackValue);
+      },
+
+      parseCurrencyLoose(value) {
+        if (typeof value === "number") {
+          return value;
+        }
+        const raw = String(value || "").trim().toLowerCase();
+        if (!raw) {
+          return 0;
+        }
+        const compactMatch = raw.match(/(\d+(?:[.,]\d+)?)\s*k/);
+        if (compactMatch) {
+          return Number(compactMatch[1].replace(",", ".")) * 1000;
+        }
+        const digits = raw.replace(/[^\d,.-]/g, "").replace(/\./g, "").replace(",", ".");
+        return Number(digits) || 0;
+      },
+
+      parseCompactCurrencyRange(value) {
+        const raw = String(value || "").toLowerCase();
+        const match = raw.match(/(\d+(?:[.,]\d+)?)\s*-\s*(\d+(?:[.,]\d+)?)\s*k/);
+        if (!match) {
+          return null;
+        }
+        return {
+          min: Number(match[1].replace(",", ".")) * 1000,
+          max: Number(match[2].replace(",", ".")) * 1000
+        };
+      },
+
+      normalizeTone(value) {
+        const allowed = ["neutral", "amber", "blue", "green"];
+        return allowed.includes(value) ? value : "neutral";
+      },
+
+      checkStorageAvailability() {
+        try {
+          const testKey = "__dashboard_bpo_test__";
+          window.localStorage.setItem(testKey, "1");
+          window.localStorage.removeItem(testKey);
+          return true;
+        } catch (error) {
+          return false;
+        }
+      },
+
+      safeGetStorage(key, enabled) {
+        if (!enabled) {
+          return null;
+        }
+        try {
+          return window.localStorage.getItem(key);
+        } catch (error) {
+          return null;
+        }
+      },
+
+      safeSetStorage(key, value, enabled) {
+        if (!enabled) {
+          return false;
+        }
+        try {
+          window.localStorage.setItem(key, value);
+          return true;
+        } catch (error) {
+          return false;
+        }
+      },
+
+      safeRemoveStorage(key, enabled) {
+        if (!enabled) {
+          return false;
+        }
+        try {
+          window.localStorage.removeItem(key);
+          return true;
+        } catch (error) {
+          return false;
+        }
+      }
+    };
+
+    const Formatters = {
+      currency(value) {
+        return new Intl.NumberFormat("pt-BR", {
+          style: "currency",
+          currency: "BRL",
+          maximumFractionDigits: 2,
+          minimumFractionDigits: 0
+        }).format(Utils.numberOrZero(value));
+      },
+
+      currencyCompactAxis(value) {
+        return `R$${Math.round(Utils.numberOrZero(value) / 1000)}k`;
+      },
+
+      currencyCompactValue(value) {
+        const numeric = Utils.numberOrZero(value);
+        if (numeric >= 1000) {
+          const compact = numeric % 1000 === 0
+            ? String(Math.round(numeric / 1000))
+            : (numeric / 1000).toFixed(1).replace(".", ",");
+          return `R$ ${compact}k`;
+        }
+        return this.currency(numeric);
+      },
+
+      currencyDeltaCompact(value) {
+        const numeric = Utils.numberOrZero(value);
+        return `${numeric >= 0 ? "+" : "-"}${this.currencyCompactValue(Math.abs(numeric))}`;
+      },
+
+      compactRange(minValue, maxValue) {
+        const minCompact = Math.round(Utils.numberOrZero(minValue) / 1000);
+        const maxCompact = Math.round(Utils.numberOrZero(maxValue) / 1000);
+        return `R$ ${minCompact}-${maxCompact}k`;
+      },
+
+      percent(value, digits = 0) {
+        return `${Utils.numberOrZero(value).toFixed(digits).replace(".", ",")}%`;
+      },
+
+      progressImpact(value, digits = 0) {
+        const numeric = Utils.numberOrZero(value);
+        const prefix = numeric >= 0 ? "+" : "-";
+        return `${prefix}${Math.abs(numeric).toFixed(digits).replace(".", ",")} p.p.`;
+      },
+
+      clientCount(value) {
+        const numeric = Utils.numberOrZero(value);
+        return Number.isInteger(numeric) ? `${numeric}` : `${numeric.toFixed(1).replace(".", ",")}`;
+      },
+
+      clientDescription(value) {
+        const numeric = Utils.numberOrZero(value);
+        const countText = this.clientCount(numeric);
+        return numeric === 1 ? `${countText} cliente ativo` : `${countText} clientes ativos`;
+      }
+    };
+
+    const CalculationEngine = {
+      buildQuartisFromEngine(engine) {
+        return engine.stages.map((stage) => {
+          const bpoTech = Utils.numberOrZero(stage.clientCount) * Utils.numberOrZero(stage.avgTicket);
+          const totalMes = Utils.numberOrZero(engine.consultingFixed) + bpoTech;
+          return {
+            id: stage.id,
+            periodLabel: stage.periodLabel,
+            periodMonth: stage.periodMonth,
+            consultoria: Utils.numberOrZero(engine.consultingFixed),
+            bpoTech,
+            totalMes,
+            clientesBpo: this.resolveClientDisplayLabel(stage),
+            clientCount: Utils.numberOrZero(stage.clientCount),
+            avgTicket: Utils.numberOrZero(stage.avgTicket),
+            foco: stage.focus,
+            tone: stage.tone
+          };
+        });
+      },
+
+      buildExecutiveAnalytics(engine, quartis) {
+        const goalRevenue = Utils.numberOrZero(engine.goalRevenue);
+        const stageMix = quartis.map((item, index) => {
+          const totalMes = Utils.numberOrZero(item.totalMes);
+          const previous = quartis[index - 1] || null;
+          const previousTotal = Utils.numberOrZero(previous?.totalMes);
+          const previousBpo = Utils.numberOrZero(previous?.bpoTech);
+          const progressPercent = this.progressPercent(totalMes, goalRevenue);
+          const previousProgress = previous ? this.progressPercent(previousTotal, goalRevenue) : 0;
+
+          return {
+            ...item,
+            index,
+            consultingShare: totalMes > 0 ? (Utils.numberOrZero(item.consultoria) / totalMes) * 100 : 0,
+            bpoShare: totalMes > 0 ? (Utils.numberOrZero(item.bpoTech) / totalMes) * 100 : 0,
+            progressPercent,
+            deltaFromPrevious: previous ? totalMes - previousTotal : 0,
+            deltaBpoFromPrevious: previous ? Utils.numberOrZero(item.bpoTech) - previousBpo : Utils.numberOrZero(item.bpoTech),
+            deltaProgressFromPrevious: previous ? progressPercent - previousProgress : progressPercent
+          };
+        });
+
+        const currentStage = stageMix[0] || {
+          id: "current",
+          periodLabel: "Atual",
+          periodMonth: "",
+          consultoria: 0,
+          bpoTech: 0,
+          totalMes: 0,
+          clientesBpo: "0",
+          consultingShare: 0,
+          bpoShare: 0,
+          progressPercent: 0,
+          deltaFromPrevious: 0,
+          deltaBpoFromPrevious: 0,
+          deltaProgressFromPrevious: 0
+        };
+        const finalStage = stageMix[stageMix.length - 1] || currentStage;
+        const transitions = stageMix.slice(1).map((stage, index) => {
+          const from = stageMix[index];
+          return {
+            from,
+            to: stage,
+            deltaRevenue: Utils.numberOrZero(stage.totalMes) - Utils.numberOrZero(from.totalMes),
+            deltaBpo: Utils.numberOrZero(stage.bpoTech) - Utils.numberOrZero(from.bpoTech),
+            deltaProgress: stage.progressPercent - from.progressPercent
+          };
+        });
+
+        const biggestJump = transitions.length
+          ? transitions.reduce((max, current) => current.deltaRevenue > max.deltaRevenue ? current : max, transitions[0])
+          : null;
+        const roadmapLeader = transitions.length
+          ? transitions.reduce((max, current) => current.deltaProgress > max.deltaProgress ? current : max, transitions[0])
+          : null;
+        const scaleStage = stageMix.find((stage) => Utils.numberOrZero(stage.bpoTech) > Utils.numberOrZero(stage.consultoria)) || finalStage;
+
+        return {
+          currentStage,
+          finalStage,
+          stageMix,
+          transitions,
+          biggestJump,
+          roadmapLeader,
+          scaleStage,
+          currentProgress: currentStage.progressPercent,
+          gapToGoal: Math.max(goalRevenue - Utils.numberOrZero(currentStage.totalMes), 0),
+          currentConsultingDependency: currentStage.consultingShare,
+          currentBpoParticipation: currentStage.bpoShare,
+          finalBpoParticipation: finalStage.bpoShare
+        };
+      },
+
+      buildCardsFromModel(model) {
+        const { engine, metadata, analytics } = model;
+        const currentStage = analytics.currentStage;
+        const biggestJump = analytics.biggestJump;
+        const scaleStage = analytics.scaleStage;
+
+        return [
+          {
+            label: "Faturamento atual",
+            display: Formatters.currencyCompactValue(currentStage.totalMes),
+            cue: `${Formatters.percent(analytics.currentProgress)} da meta`,
+            cueTone: "critical",
+            detail: `${Formatters.currency(currentStage.consultoria)} fixos e ${Formatters.currency(currentStage.bpoTech)} escaláveis por mês.`,
+            support: `Gap até a meta: ${Formatters.currency(analytics.gapToGoal)}.`,
+            tone: "default"
+          },
+          {
+            label: "Consultoria (fixo)",
+            display: Formatters.currencyCompactValue(engine.consultingFixed),
+            cue: `${Formatters.percent(analytics.currentConsultingDependency)} do mix atual`,
+            cueTone: "fixed",
+            detail: "Base estável que sustenta a operação no estágio atual.",
+            support: `Permanece em ${Formatters.currency(engine.consultingFixed)} ao longo de todos os marcos.`,
+            tone: "default"
+          },
+          {
+            label: "BPO atual",
+            display: Formatters.currencyCompactValue(currentStage.bpoTech),
+            cue: `${Formatters.percent(analytics.currentBpoParticipation)} do mix atual`,
+            cueTone: "scale",
+            detail: `${Formatters.clientDescription(currentStage.clientCount)} • ticket médio ${Formatters.currency(currentStage.avgTicket)}.`,
+            support: `Chega a ${Formatters.percent(analytics.finalBpoParticipation)} do mix no marco ${scaleStage.periodLabel}.`,
+            tone: "default"
+          },
+          {
+            label: "Meta final",
+            display: Formatters.currencyCompactValue(engine.goalRevenue),
+            cue: biggestJump ? `Maior salto em ${biggestJump.to.periodLabel}` : `Prazo ${metadata.goalDate || "-"}`,
+            cueTone: "scale",
+            detail: `Falta ${Formatters.currency(analytics.gapToGoal)} para alcançar a meta final.`,
+            support: `Prazo executivo: ${metadata.goalDate || "-"}${biggestJump ? ` • salto principal entre ${biggestJump.from.periodLabel} e ${biggestJump.to.periodLabel}.` : "."}`,
+            tone: "highlight"
+          }
+        ];
+      },
+
+      buildExecutiveSignals(analytics) {
+        const biggestJump = analytics.biggestJump;
+        const roadmapLeader = analytics.roadmapLeader;
+
+        return [
+          {
+            eyebrow: "Maior salto",
+            value: biggestJump ? Formatters.currencyCompactValue(biggestJump.deltaRevenue) : "-",
+            detail: biggestJump ? `${biggestJump.from.periodLabel} -> ${biggestJump.to.periodLabel}` : "Sem transição calculada.",
+            meta: biggestJump ? `${Formatters.progressImpact(biggestJump.deltaProgress)} da meta em uma única transição.` : "",
+            tone: "critical"
+          },
+          {
+            eyebrow: "Dependência atual",
+            value: Formatters.percent(analytics.currentConsultingDependency),
+            detail: "da receita atual ainda vem da consultoria fixa.",
+            meta: `O BPO representa ${Formatters.percent(analytics.currentBpoParticipation)} do mix no estágio de hoje.`,
+            tone: "default"
+          },
+          {
+            eyebrow: "Participação BPO",
+            value: Formatters.percent(analytics.finalBpoParticipation),
+            detail: `do mix no marco ${analytics.finalStage.periodLabel}.`,
+            meta: `A virada de escala acontece em ${analytics.scaleStage.periodLabel}, quando o BPO supera a base fixa.`,
+            tone: "scale"
+          },
+          {
+            eyebrow: "Gap para meta",
+            value: Formatters.currencyCompactValue(analytics.gapToGoal),
+            detail: "ainda precisam ser adicionados ao faturamento mensal atual.",
+            meta: roadmapLeader ? `${roadmapLeader.to.periodLabel} adiciona ${Formatters.progressImpact(roadmapLeader.deltaProgress)} à jornada.` : "A leitura da meta acompanha os marcos planejados.",
+            tone: "critical"
+          }
+        ];
+      },
+
+      buildRoadmapCards(analytics) {
+        return analytics.stageMix.map((stage, index) => {
+          const isScaleStage = analytics.scaleStage?.id === stage.id;
+          const isBiggestJumpTarget = analytics.biggestJump?.to.id === stage.id;
+          return {
+            ...stage,
+            impactLabel: index === 0 ? "Base atual" : Formatters.progressImpact(stage.deltaProgressFromPrevious),
+            impactTone: index === 0 ? "start" : (isBiggestJumpTarget ? "jump" : (isScaleStage ? "scale" : "default")),
+            primaryNote: index === 0
+              ? `${Formatters.percent(analytics.currentConsultingDependency)} do mix ainda depende da consultoria.`
+              : `${Formatters.currencyDeltaCompact(stage.deltaFromPrevious)} no total vs etapa anterior.`,
+            secondaryNote: index === 0
+              ? `BPO em ${Formatters.percent(stage.bpoShare)} do mix atual.`
+              : `BPO passa a ${Formatters.percent(stage.bpoShare)} do mix nesta etapa.`
+          };
+        });
+      },
+
+      buildChartMilestones(analytics) {
+        return analytics.stageMix.map((stage) => ({
+          id: stage.id,
+          label: stage.periodLabel,
+          detail: `BPO em ${Formatters.percent(stage.bpoShare)} do mix`,
+          tone: analytics.biggestJump?.to.id === stage.id ? "jump" : (analytics.scaleStage?.id === stage.id ? "scale" : "default")
+        }));
+      },
+
+      buildProgressFromQuartis(engine, quartis) {
+        return quartis.map((item, index) => ({
+          label: index === 0 ? "Hoje" : `Meta ${item.periodLabel.replace(" - Fim", "")} (${Utils.monthShort(item.periodMonth)})`,
+          percent: this.progressPercent(item.totalMes, engine.goalRevenue)
+        }));
+      },
+
+      buildReinvestmentFromSettings(settings, quartis) {
+        return settings.map((item) => {
+          const quartil = quartis.find((entry) => entry.id === item.stageId);
+          const revenue = Utils.numberOrZero(quartil?.bpoTech);
+          const minValue = revenue * (Utils.numberOrZero(item.minPercent) / 100);
+          const maxValue = revenue * (Utils.numberOrZero(item.maxPercent) / 100);
+          return {
+            stageId: item.stageId,
+            period: item.period,
+            display: `${Formatters.compactRange(minValue, maxValue)}/mês`
+          };
+        });
+      },
+
+      buildNarratives(model) {
+        const { engine, analytics } = model;
+        const biggestJumpText = analytics.biggestJump
+          ? `${analytics.biggestJump.from.periodLabel} e ${analytics.biggestJump.to.periodLabel}`
+          : "os marcos planejados";
+
+        return {
+          kpiSummary: `Hoje, ${Formatters.percent(analytics.currentConsultingDependency)} da receita depende da consultoria; a escala muda de patamar em ${analytics.scaleStage.periodLabel}.`,
+          executiveSummary: `A base atual ainda é sustentada pela consultoria, a virada do modelo acontece em ${analytics.scaleStage.periodLabel} e o maior salto de receita está entre ${biggestJumpText}.`,
+          planningSummary: `A consultoria permanece fixa em ${Formatters.currency(engine.consultingFixed)}, enquanto o BPO cresce de ${Formatters.currency(analytics.currentStage.bpoTech)} para ${Formatters.currency(analytics.finalStage.bpoTech)}.`,
+          chartSummary: "A curva separa claramente a base fixa da rampa escalável do BPO e reforça o ponto em que o mix muda de perfil.",
+          chartNote: analytics.biggestJump
+            ? `Maior salto entre ${analytics.biggestJump.from.periodLabel} e ${analytics.biggestJump.to.periodLabel}. Passe o mouse nos marcos para ver mix, progresso e variação.`
+            : "Passe o mouse nos marcos para ver mix, progresso e variação.",
+          reinvestmentSummary: "Cada faixa usa a receita BPO da etapa vinculada; a base fixa da consultoria permanece fora dessa conta.",
+          progressSummary: `A jornada sai de ${Formatters.percent(analytics.currentProgress)} hoje para ${Formatters.percent(analytics.finalStage.progressPercent)} no marco final.`
+        };
+      },
+
+      progressPercent(totalRevenue, goalRevenue) {
+        return Utils.numberOrZero(goalRevenue) > 0
+          ? (Utils.numberOrZero(totalRevenue) / Utils.numberOrZero(goalRevenue)) * 100
+          : 0;
+      },
+
+      incrementalProgressPercent(additionalRevenue, goalRevenue) {
+        return Utils.numberOrZero(goalRevenue) > 0
+          ? (Utils.numberOrZero(additionalRevenue) / Utils.numberOrZero(goalRevenue)) * 100
+          : 0;
+      },
+
+      resolveClientDisplayLabel(stage) {
+        const label = String(stage.clientLabel || "").trim();
+        if (!label) {
+          return Formatters.clientCount(stage.clientCount);
+        }
+        return this.labelMatchesClientCount(label, stage.clientCount)
+          ? label
+          : Formatters.clientCount(stage.clientCount);
+      },
+
+      labelMatchesClientCount(label, clientCount) {
+        const raw = String(label || "").trim().replace(",", ".");
+        if (!raw) {
+          return false;
+        }
+        const rangeMatch = raw.match(/(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)/);
+        if (rangeMatch) {
+          const minValue = Number(rangeMatch[1]);
+          const maxValue = Number(rangeMatch[2]);
+          const numericCount = Utils.numberOrZero(clientCount);
+          return Number.isFinite(minValue)
+            && Number.isFinite(maxValue)
+            && numericCount >= Math.min(minValue, maxValue)
+            && numericCount <= Math.max(minValue, maxValue);
+        }
+        const parsed = Number(raw);
+        return Number.isFinite(parsed) && parsed === Utils.numberOrZero(clientCount);
+      }
+    };
+
+    const StateNormalizer = {
+      normalizeState(candidate) {
+        const normalized = Utils.clone(DEFAULT_DATA);
+        normalized.metadata = {
+          ...normalized.metadata,
+          ...(candidate.metadata || {})
+        };
+
+        normalized.engine = this.normalizeEngine(candidate.engine || this.buildEngineFromLegacy(candidate));
+        normalized.reinvestmentSettings = this.normalizeReinvestmentSettings(
+          candidate.reinvestmentSettings || this.buildReinvestmentSettingsFromLegacy(candidate, normalized.engine),
+          normalized.engine
+        );
+        normalized.reinvestmentNote = candidate.reinvestmentNote ?? DEFAULT_DATA.reinvestmentNote;
+
+        normalized.quartis = CalculationEngine.buildQuartisFromEngine(normalized.engine);
+        normalized.analytics = CalculationEngine.buildExecutiveAnalytics(normalized.engine, normalized.quartis);
+        normalized.cards = CalculationEngine.buildCardsFromModel({
+          engine: normalized.engine,
+          metadata: normalized.metadata,
+          quartis: normalized.quartis,
+          analytics: normalized.analytics
+        });
+        normalized.progress = CalculationEngine.buildProgressFromQuartis(normalized.engine, normalized.quartis);
+        normalized.reinvestment = CalculationEngine.buildReinvestmentFromSettings(normalized.reinvestmentSettings, normalized.quartis);
+        normalized.executiveSignals = CalculationEngine.buildExecutiveSignals(normalized.analytics);
+        normalized.roadmapCards = CalculationEngine.buildRoadmapCards(normalized.analytics);
+        normalized.chartMilestones = CalculationEngine.buildChartMilestones(normalized.analytics);
+        normalized.copy = CalculationEngine.buildNarratives({
+          metadata: normalized.metadata,
+          engine: normalized.engine,
+          quartis: normalized.quartis,
+          analytics: normalized.analytics
+        });
+
+        return normalized;
+      },
+
+      normalizeEngine(engine) {
+        const fallbackEngine = Utils.clone(DEFAULT_DATA.engine);
+        return {
+          consultingFixed: Utils.numberOrZero(engine.consultingFixed ?? fallbackEngine.consultingFixed),
+          goalRevenue: Utils.numberOrZero(engine.goalRevenue ?? fallbackEngine.goalRevenue),
+          stages: this.normalizeStages(engine.stages || fallbackEngine.stages)
+        };
+      },
+
+      normalizeStages(stages) {
+        const fallbackStages = DEFAULT_DATA.engine.stages;
+        return (Array.isArray(stages) && stages.length ? stages : fallbackStages).map((stage, index) => {
+          const fallbackStage = fallbackStages[Math.min(index, fallbackStages.length - 1)];
+          return {
+            id: stage.id || fallbackStage.id || `stage-${index + 1}`,
+            periodLabel: stage.periodLabel || fallbackStage.periodLabel || `Etapa ${index + 1}`,
+            periodMonth: stage.periodMonth || fallbackStage.periodMonth || "",
+            clientCount: Utils.numberOrZero(stage.clientCount ?? fallbackStage.clientCount),
+            clientLabel: stage.clientLabel || fallbackStage.clientLabel || "",
+            avgTicket: Utils.numberOrZero(stage.avgTicket ?? fallbackStage.avgTicket),
+            focus: stage.focus || fallbackStage.focus || "",
+            tone: Utils.normalizeTone(stage.tone || fallbackStage.tone)
+          };
+        });
+      },
+
+      normalizeReinvestmentSettings(settings, engine) {
+        const fallbackSettings = DEFAULT_DATA.reinvestmentSettings;
+        const allowedStageIds = new Set(engine.stages.map((stage) => stage.id));
+        return (Array.isArray(settings) && settings.length ? settings : fallbackSettings).map((item, index) => {
+          const fallbackItem = fallbackSettings[Math.min(index, fallbackSettings.length - 1)];
+          const fallbackStageId = allowedStageIds.has(fallbackItem.stageId)
+            ? fallbackItem.stageId
+            : engine.stages[Math.min(index + 1, engine.stages.length - 1)]?.id || engine.stages[0]?.id || "";
+          const stageId = allowedStageIds.has(item.stageId) ? item.stageId : fallbackStageId;
+          const minPercent = Utils.clamp(Utils.numberOrZero(item.minPercent ?? fallbackItem.minPercent), 0, 100);
+          const maxPercent = Utils.clamp(Utils.numberOrZero(item.maxPercent ?? fallbackItem.maxPercent), 0, 100);
+          return {
+            stageId,
+            period: item.period || fallbackItem.period || "",
+            minPercent: Math.min(minPercent, maxPercent),
+            maxPercent: Math.max(minPercent, maxPercent)
+          };
+        });
+      },
+
+      buildEngineFromLegacy(source) {
+        const legacyQuartis = Array.isArray(source.quartis) && source.quartis.length
+          ? source.quartis
+          : DEFAULT_DATA.quartis;
+        const consultingFixed = Utils.numberOrZero(
+          legacyQuartis[0]?.consultoria || DEFAULT_DATA.engine.consultingFixed
+        );
+        const goalRevenue = Utils.numberOrZero(
+          Utils.parseCurrencyLoose(source.metadata?.goalDisplay)
+          || legacyQuartis[legacyQuartis.length - 1]?.totalMes
+          || DEFAULT_DATA.engine.goalRevenue
+        );
+
+        return {
+          consultingFixed,
+          goalRevenue,
+          stages: legacyQuartis.map((item, index) => {
+            const fallbackStage = DEFAULT_DATA.engine.stages[Math.min(index, DEFAULT_DATA.engine.stages.length - 1)];
+            const clientCount = Utils.inferClientCount(item.clientesBpo, fallbackStage.clientCount);
+            const bpoTech = Utils.numberOrZero(item.bpoTech);
+            return {
+              id: fallbackStage.id,
+              periodLabel: item.periodLabel || fallbackStage.periodLabel,
+              periodMonth: item.periodMonth || fallbackStage.periodMonth,
+              clientCount,
+              clientLabel: item.clientesBpo || fallbackStage.clientLabel,
+              avgTicket: clientCount > 0 ? bpoTech / clientCount : fallbackStage.avgTicket,
+              focus: item.foco || fallbackStage.focus,
+              tone: Utils.normalizeTone(item.tone || fallbackStage.tone)
+            };
+          })
+        };
+      },
+
+      buildReinvestmentSettingsFromLegacy(source, engine) {
+        const legacyItems = Array.isArray(source.reinvestment) && source.reinvestment.length
+          ? source.reinvestment
+          : DEFAULT_DATA.reinvestment;
+        return legacyItems.map((item, index) => {
+          const fallbackItem = DEFAULT_DATA.reinvestmentSettings[Math.min(index, DEFAULT_DATA.reinvestmentSettings.length - 1)];
+          const stage = engine.stages.find((entry) => entry.id === fallbackItem.stageId);
+          const bpoRevenue = Utils.numberOrZero(stage?.clientCount) * Utils.numberOrZero(stage?.avgTicket);
+          const range = Utils.parseCompactCurrencyRange(item.display);
+          return {
+            stageId: fallbackItem.stageId,
+            period: item.period || fallbackItem.period,
+            minPercent: bpoRevenue > 0 && range ? (range.min / bpoRevenue) * 100 : fallbackItem.minPercent,
+            maxPercent: bpoRevenue > 0 && range ? (range.max / bpoRevenue) * 100 : fallbackItem.maxPercent
+          };
+        });
+      },
+
+      buildPersistableState(state) {
+        return {
+          metadata: Utils.clone(state.metadata),
+          engine: Utils.clone(state.engine),
+          reinvestmentSettings: Utils.clone(state.reinvestmentSettings),
+          reinvestmentNote: state.reinvestmentNote
+        };
+      }
+    };
+
+    const DataGateway = {
+      loadInitialState(storageEnabled) {
+        const stored = this.readLocalStorage(storageEnabled);
+        if (!stored) {
+          return StateNormalizer.normalizeState(Utils.clone(DEFAULT_DATA));
+        }
+        try {
+          return StateNormalizer.normalizeState(JSON.parse(stored));
+        } catch (error) {
+          console.warn("Falha ao carregar estado salvo:", error);
+          return StateNormalizer.normalizeState(Utils.clone(DEFAULT_DATA));
+        }
+      },
+
+      readLocalStorage(storageEnabled) {
+        return Utils.safeGetStorage(STORAGE_KEY, storageEnabled);
+      },
+
+      writeLocalStorage(state, storageEnabled) {
+        return Utils.safeSetStorage(
+          STORAGE_KEY,
+          JSON.stringify(StateNormalizer.buildPersistableState(state)),
+          storageEnabled
+        );
+      },
+
+      removeLocalStorage(storageEnabled) {
+        return Utils.safeRemoveStorage(STORAGE_KEY, storageEnabled);
+      },
+
+      hasLocalSnapshot(storageEnabled) {
+        return Boolean(this.readLocalStorage(storageEnabled));
+      },
+
+      serialize(state) {
+        return JSON.stringify(StateNormalizer.buildPersistableState(state), null, 2);
+      },
+
+      parseImportedText(text) {
+        return StateNormalizer.normalizeState(JSON.parse(text));
+      },
+
+      fromApiPayload(payload) {
+        return StateNormalizer.normalizeState(payload);
+      },
+
+      fromGoogleSheetsPayload(payload) {
+        return StateNormalizer.normalizeState(payload);
+      },
+
+      fromDatabaseRecord(payload) {
+        return StateNormalizer.normalizeState(payload);
+      }
+    };
+
+    const DashboardView = {
+      renderDisplay(state) {
+        this.renderHero(state);
+        this.renderKpis(state);
+        this.renderExecutiveSignals(state);
+        this.renderQuartis(state);
+        this.renderChart(state);
+        this.renderReinvestment(state);
+        this.renderProgress(state);
+      },
+
+      renderHero(state) {
+        Utils.setText(dom.heroEyebrow, state.metadata.dashboardEyebrow || "BPO + Tecnologia");
+        Utils.setText(dom.heroTitle, state.metadata.title || "Planejamento executivo de crescimento");
+        Utils.setText(dom.heroSubtitle, state.metadata.subtitle || "");
+        Utils.setText(dom.heroDate, `Data-base: ${state.metadata.snapshotDate || "-"}`);
+        Utils.setText(dom.heroGoal, `Meta final: ${Formatters.currencyCompactValue(state.engine.goalRevenue)}`);
+        Utils.setText(dom.heroCurrent, `Atual: ${Formatters.currencyCompactValue(state.analytics.currentStage.totalMes)}`);
+        Utils.setText(dom.noteGoalValue, Formatters.currency(state.engine.goalRevenue));
+        Utils.setText(dom.noteGoalDate, state.metadata.goalDate || "-");
+        Utils.setText(dom.noteProgressNow, Formatters.percent(state.analytics.currentProgress));
+        Utils.setText(dom.noteGapValue, Formatters.currency(state.analytics.gapToGoal));
+      },
+
+      renderKpis(state) {
+        Utils.setText(dom.kpiSummary, state.copy.kpiSummary);
+        dom.kpiGrid.innerHTML = state.cards.map((card) => `
+          <article class="kpi-card${card.tone === "highlight" ? " is-highlight" : ""}">
+            <div class="kpi-card-head">
+              <div class="kpi-label">${Utils.escapeHtml(card.label || "")}</div>
+              <div class="kpi-cue tone-${Utils.escapeHtml(card.cueTone || "fixed")}">${Utils.escapeHtml(card.cue || "")}</div>
+            </div>
+            <div class="kpi-value">${Utils.escapeHtml(card.display || "-")}</div>
+            <div class="kpi-detail">${Utils.escapeHtml(card.detail || "")}</div>
+            <div class="kpi-support">${Utils.escapeHtml(card.support || "")}</div>
+          </article>
+        `).join("");
+      },
+
+      renderExecutiveSignals(state) {
+        Utils.setText(dom.executiveSummary, state.copy.executiveSummary);
+        dom.executiveInsightsGrid.innerHTML = state.executiveSignals.map((signal) => `
+          <article class="signal-card${signal.tone === "critical" ? " is-critical" : ""}${signal.tone === "scale" ? " is-scale" : ""}">
+            <div class="signal-eyebrow">${Utils.escapeHtml(signal.eyebrow || "")}</div>
+            <div class="signal-value">${Utils.escapeHtml(signal.value || "-")}</div>
+            <div class="signal-detail">${Utils.escapeHtml(signal.detail || "")}</div>
+            <div class="signal-meta">${Utils.escapeHtml(signal.meta || "")}</div>
+          </article>
+        `).join("");
+
+        dom.roadmapStrip.innerHTML = state.roadmapCards.map((item) => `
+          <article class="roadmap-item">
+            <div class="roadmap-top">
+              <div class="roadmap-stage">
+                <strong>${Utils.escapeHtml(item.periodLabel || "")}</strong>
+                <span>${Utils.escapeHtml(item.periodMonth || "")}</span>
+              </div>
+              <span class="roadmap-impact${item.impactTone === "start" ? " is-start" : ""}${item.impactTone === "scale" ? " is-scale" : ""}${item.impactTone === "jump" ? " is-jump" : ""}">
+                ${Utils.escapeHtml(item.impactLabel || "")}
+              </span>
+            </div>
+            <div class="roadmap-metrics">
+              <strong>${Formatters.percent(item.progressPercent)} da meta acumulada</strong>
+              <div class="roadmap-meta">${Utils.escapeHtml(item.primaryNote || "")}</div>
+              <div class="roadmap-meta">${Utils.escapeHtml(item.secondaryNote || "")}</div>
+            </div>
+          </article>
+        `).join("");
+      },
+
+      renderQuartis(state) {
+        Utils.setText(dom.planningSummary, state.copy.planningSummary);
+        dom.quartisTableBody.innerHTML = "";
+        dom.quartisMobileList.innerHTML = "";
+
+        state.analytics.stageMix.forEach((item, index) => {
+          const stageCallout = this.getStageCallout(item, state.analytics);
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td>
+              <div class="period-cell">
+                <strong>${Utils.escapeHtml(item.periodLabel || "")}</strong>
+                <span>${Utils.escapeHtml(item.periodMonth || "")}</span>
+              </div>
+            </td>
+            <td class="money-strong">
+              <div class="metric-stack">
+                <strong>${Formatters.currency(item.consultoria)}</strong>
+                <small class="metric-note">base fixa do modelo</small>
+              </div>
+            </td>
+            <td class="money-accent">
+              <div class="metric-stack">
+                <strong>${Formatters.currency(item.bpoTech)}</strong>
+                <small class="metric-note">${Formatters.percent(item.bpoShare)} do mix</small>
+              </div>
+            </td>
+            <td class="money-strong">
+              <div class="metric-stack">
+                <strong>${Formatters.currency(item.totalMes)}</strong>
+                <small class="metric-note">${index === 0 ? "base atual" : `${Formatters.currencyDeltaCompact(item.deltaFromPrevious)} vs anterior`}</small>
+              </div>
+            </td>
+            <td>${Utils.escapeHtml(item.clientesBpo || "")}</td>
+            <td>
+              <div class="metric-stack">
+                <span class="focus-tag tone-${Utils.escapeHtml(item.tone || "neutral")}">${Utils.escapeHtml(item.foco || "")}</span>
+                <small class="metric-note">${Utils.escapeHtml(stageCallout)}</small>
+              </div>
+            </td>
+          `;
+          dom.quartisTableBody.appendChild(row);
+
+          const mobileCard = document.createElement("article");
+          mobileCard.className = "quartil-mobile-card";
+          mobileCard.innerHTML = `
+            <div class="quartil-mobile-head">
+              <div class="quartil-mobile-period">
+                <strong>${Utils.escapeHtml(item.periodLabel || "")}</strong>
+                <span>${Utils.escapeHtml(item.periodMonth || "")}</span>
+              </div>
+              <span class="focus-tag tone-${Utils.escapeHtml(item.tone || "neutral")}">${Utils.escapeHtml(item.foco || "")}</span>
+            </div>
+            <div class="quartil-mobile-grid">
+              <div class="quartil-mobile-stat">
+                <small>Consultoria</small>
+                <strong>${Formatters.currency(item.consultoria)}</strong>
+              </div>
+              <div class="quartil-mobile-stat">
+                <small>BPO / Tech</small>
+                <strong class="money-accent">${Formatters.currency(item.bpoTech)}</strong>
+              </div>
+              <div class="quartil-mobile-stat">
+                <small>Total mês</small>
+                <strong>${Formatters.currency(item.totalMes)}</strong>
+              </div>
+              <div class="quartil-mobile-stat">
+                <small>Clientes BPO</small>
+                <strong>${Utils.escapeHtml(item.clientesBpo || "")}</strong>
+              </div>
+              <div class="quartil-mobile-stat">
+                <small>Mix BPO</small>
+                <strong>${Formatters.percent(item.bpoShare)}</strong>
+              </div>
+              <div class="quartil-mobile-stat">
+                <small>Impacto</small>
+                <strong>${Utils.escapeHtml(index === 0 ? "Base atual" : Formatters.progressImpact(item.deltaProgressFromPrevious))}</strong>
+              </div>
+            </div>
+            <div class="metric-note">${Utils.escapeHtml(stageCallout)}</div>
+          `;
+          dom.quartisMobileList.appendChild(mobileCard);
+        });
+      },
+
+      renderChart(state) {
+        Utils.setText(dom.chartSummary, state.copy.chartSummary);
+        Utils.setText(dom.chartNote, state.copy.chartNote);
+        dom.chartTooltip.classList.remove("is-visible");
+        dom.chartTooltip.setAttribute("aria-hidden", "true");
+
+        const items = state.analytics.stageMix.slice();
+        const maxTotal = Math.max(...items.map((item) => Utils.numberOrZero(item.totalMes)), 0);
+        const maxValue = Utils.roundUp(Math.max(320000, maxTotal * 1.18), 20000);
+        const tickStep = maxValue > 400000 ? 100000 : 50000;
+        const ticks = Array.from({ length: Math.floor(maxValue / tickStep) + 1 }, (_, index) => index * tickStep);
+        const width = 760;
+        const height = 420;
+        const chartLeft = 78;
+        const chartRight = 18;
+        const chartTop = 44;
+        const chartBottom = 78;
+        const plotWidth = width - chartLeft - chartRight;
+        const plotHeight = height - chartTop - chartBottom;
+        const groupWidth = plotWidth / Math.max(items.length, 1);
+        const barWidth = Math.min(86, groupWidth * 0.48);
+        const svgParts = [];
+
+        svgParts.push(`<svg class="chart-svg" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" aria-label="Curva de crescimento">`);
+        svgParts.push(`<rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="18" fill="transparent" stroke="rgba(127,230,225,0.12)"/>`);
+
+        ticks.forEach((tick) => {
+          const y = chartTop + plotHeight - (tick / maxValue) * plotHeight;
+          svgParts.push(`<line x1="${chartLeft}" y1="${y}" x2="${width - chartRight}" y2="${y}" stroke="rgba(127,230,225,0.11)" stroke-width="1"/>`);
+          svgParts.push(`<text x="${chartLeft - 12}" y="${y + 4}" text-anchor="end" font-size="13" fill="#7fa9a4">${Utils.escapeHtml(Formatters.currencyCompactAxis(tick))}</text>`);
+        });
+
+        items.forEach((item, index) => {
+          const centerX = chartLeft + groupWidth * index + groupWidth / 2;
+          const baseX = centerX - barWidth / 2;
+          const consultoriaHeight = (Utils.numberOrZero(item.consultoria) / maxValue) * plotHeight;
+          const bpoHeight = (Utils.numberOrZero(item.bpoTech) / maxValue) * plotHeight;
+          const totalHeight = consultoriaHeight + bpoHeight;
+          const consultoriaY = chartTop + plotHeight - consultoriaHeight;
+          const bpoY = consultoriaY - bpoHeight;
+          const totalY = chartTop + plotHeight - totalHeight;
+          const labelText = Formatters.currency(item.totalMes);
+          const labelWidth = Math.max(106, labelText.length * 7.5);
+          const labelHeight = 28;
+          const rawLabelY = totalY - 40;
+          const labelY = Math.max(chartTop + 4, rawLabelY);
+          const labelX = Utils.clamp(centerX - labelWidth / 2, chartLeft + 4, width - chartRight - labelWidth - 4);
+          const markerY = totalY - 12;
+          const connectorTop = labelY + labelHeight;
+          const isScaleStage = state.analytics.scaleStage?.id === item.id;
+          const isBiggestJumpTarget = state.analytics.biggestJump?.to.id === item.id;
+
+          if (isScaleStage || isBiggestJumpTarget) {
+            svgParts.push(`
+              <rect
+                x="${centerX - groupWidth / 2 + 8}"
+                y="${chartTop + 8}"
+                width="${groupWidth - 16}"
+                height="${plotHeight + 20}"
+                rx="24"
+                fill="${isBiggestJumpTarget ? "rgba(220,170,84,0.08)" : "rgba(23,199,194,0.08)"}"
+                stroke="${isBiggestJumpTarget ? "rgba(220,170,84,0.16)" : "rgba(23,199,194,0.18)"}"
+              />
+            `);
+          }
+
+          svgParts.push(`<rect x="${baseX}" y="${consultoriaY}" width="${barWidth}" height="${consultoriaHeight}" rx="12" fill="#415957"/>`);
+          svgParts.push(`<rect x="${baseX}" y="${bpoY}" width="${barWidth}" height="${bpoHeight}" rx="12" fill="#17c7c2"/>`);
+          svgParts.push(`<line x1="${centerX}" y1="${connectorTop}" x2="${centerX}" y2="${markerY - 6}" stroke="${isBiggestJumpTarget ? "rgba(240,198,121,0.52)" : "rgba(162,255,250,0.5)"}" stroke-width="1.5"/>`);
+          svgParts.push(`<rect x="${labelX}" y="${labelY}" width="${labelWidth}" height="${labelHeight}" rx="14" fill="rgba(3,19,18,0.92)" stroke="${isBiggestJumpTarget ? "rgba(220,170,84,0.18)" : "rgba(127,230,225,0.16)"}"/>`);
+          svgParts.push(`<circle cx="${centerX}" cy="${markerY}" r="4.5" fill="${isBiggestJumpTarget ? "#f0c679" : "#9dfaf4"}"/>`);
+          svgParts.push(`<text x="${centerX}" y="${labelY + 18}" text-anchor="middle" font-size="13" font-weight="700" fill="#ecfffb">${Utils.escapeHtml(labelText)}</text>`);
+          svgParts.push(`<text x="${centerX}" y="${height - 42}" text-anchor="middle" font-size="15" font-weight="600" fill="#ecfffb">${Utils.escapeHtml(item.periodLabel || "")}</text>`);
+          svgParts.push(`<text x="${centerX}" y="${height - 20}" text-anchor="middle" font-size="13" fill="#7fa9a4">${Utils.escapeHtml(item.periodMonth || "")}</text>`);
+          svgParts.push(`
+            <rect
+              data-chart-stage-index="${index}"
+              tabindex="0"
+              role="button"
+              aria-label="${Utils.escapeHtml(`${item.periodLabel} ${item.periodMonth}: total ${Formatters.currency(item.totalMes)}`)}"
+              x="${centerX - groupWidth / 2 + 6}"
+              y="${chartTop}"
+              width="${groupWidth - 12}"
+              height="${plotHeight + 74}"
+              fill="transparent"
+            />
+          `);
+        });
+
+        svgParts.push("</svg>");
+        dom.growthChart.innerHTML = svgParts.join("");
+
+        dom.chartStageStrip.innerHTML = state.chartMilestones.map((milestone) => `
+          <div class="stage-chip${milestone.tone === "scale" ? " is-scale" : ""}${milestone.tone === "jump" ? " is-jump" : ""}">
+            <strong>${Utils.escapeHtml(milestone.label || "")}</strong>
+            <span>${Utils.escapeHtml(milestone.detail || "")}</span>
+          </div>
+        `).join("");
+
+        ChartUX.bind(state);
+      },
+
+      renderReinvestment(state) {
+        Utils.setText(dom.reinvestmentSummary, state.copy.reinvestmentSummary);
+        dom.reinvestmentList.innerHTML = state.reinvestment.map((item) => `
+          <div class="reinvestment-row">
+            <span>${Utils.escapeHtml(item.period || "")}</span>
+            <strong>${Utils.escapeHtml(item.display || "")}</strong>
+          </div>
+        `).join("");
+        Utils.setText(dom.reinvestmentNote, state.reinvestmentNote || "");
+      },
+
+      renderProgress(state) {
+        Utils.setText(dom.progressSummary, state.copy.progressSummary);
+        dom.progressList.innerHTML = state.progress.map((item) => {
+          const percentValue = Utils.numberOrZero(item.percent);
+          return `
+            <div class="progress-item">
+              <div class="progress-head">
+                <span>${Utils.escapeHtml(item.label || "")}</span>
+                <span>${Math.round(percentValue)}%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${Utils.clamp(percentValue, 0, 100)}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      },
+
+      updateStorageStatus(runtime) {
+        if (!runtime.storageEnabled) {
+          dom.storageStatus.textContent = "salvamento indisponível";
+          dom.storageStatus.className = "status-chip is-disabled";
+          return;
+        }
+
+        if (runtime.saveState === "saving") {
+          dom.storageStatus.textContent = "salvando...";
+          dom.storageStatus.className = "status-chip is-saving";
+          return;
+        }
+
+        if (runtime.isDirty) {
+          dom.storageStatus.textContent = "alterado";
+          dom.storageStatus.className = "status-chip is-dirty";
+          return;
+        }
+
+        if (DataGateway.hasLocalSnapshot(runtime.storageEnabled)) {
+          dom.storageStatus.textContent = "salvo automaticamente";
+          dom.storageStatus.className = "status-chip is-saved";
+          return;
+        }
+
+        dom.storageStatus.textContent = "edição pronta";
+        dom.storageStatus.className = "status-chip";
+      },
+
+      getStageCallout(item, analytics) {
+        if (item.index === 0) {
+          return `${Formatters.percent(analytics.currentConsultingDependency)} da receita atual vem da consultoria.`;
+        }
+        if (analytics.biggestJump?.to.id === item.id) {
+          return `Maior salto de receita da jornada: ${Formatters.currencyDeltaCompact(item.deltaFromPrevious)}.`;
+        }
+        if (analytics.scaleStage?.id === item.id) {
+          return `Virada de escala: BPO supera a consultoria e passa a ${Formatters.percent(item.bpoShare)} do mix.`;
+        }
+        return `${Formatters.progressImpact(item.deltaProgressFromPrevious)} de avanço incremental na meta.`;
+      }
+    };
+
+    const EditorView = {
+      renderAll(state) {
+        this.renderMetadataSection(state);
+        this.renderEngineSection(state);
+        this.renderStagesSection(state);
+        this.renderReinvestmentSection(state);
+        this.syncDynamicArtifacts(state);
+      },
+
+      isManagedField(target) {
+        return target instanceof HTMLElement && target.matches("[data-section][data-key]");
+      },
+
+      applyFieldUpdate(target, runtime) {
+        this.updateStateFromField(target, runtime);
+        this.syncEditorInputValues(runtime.state, target.dataset.section, target.dataset.index);
+        this.syncDynamicArtifacts(runtime.state);
+        this.showFeedback(this.buildFeedbackMessage(target, runtime.state), runtime);
+      },
+
+      renderMetadataSection(state) {
+        const metadata = state.metadata || {};
+        dom.metadataEditor.innerHTML = `
+          <section class="editor-cluster is-wide">
+            <div class="editor-cluster-title">Narrativa do topo</div>
+            <div class="editor-grid editor-grid-2">
+              ${this.renderTextField("Etiqueta superior", "metadata", "dashboardEyebrow", metadata.dashboardEyebrow)}
+              ${this.renderTextField("Data-base", "metadata", "snapshotDate", metadata.snapshotDate)}
+              ${this.renderTextField("Título", "metadata", "title", metadata.title, true)}
+              ${this.renderTextareaField("Subtítulo", "metadata", "subtitle", metadata.subtitle, true)}
+              ${this.renderTextField("Data-limite da meta", "metadata", "goalDate", metadata.goalDate)}
+            </div>
+            <p class="helper-text is-wide">Esses campos ajustam apenas a narrativa e o contexto visual; o cálculo continua vindo do motor financeiro.</p>
+          </section>
+        `;
+      },
+
+      renderEngineSection(state) {
+        const engine = state.engine || {};
+        dom.engineEditor.innerHTML = `
+          <section class="editor-cluster is-wide">
+            <div class="editor-cluster-title">Drivers centrais</div>
+            <div class="editor-subgrid">
+              <div class="editor-subcluster">
+                <div class="editor-subcluster-title">Entradas do modelo</div>
+                ${this.renderNumberField("Receita fixa de consultoria", "engine", "consultingFixed", engine.consultingFixed, true)}
+                ${this.renderNumberField("Meta final de faturamento", "engine", "goalRevenue", engine.goalRevenue, true)}
+                <p class="helper-text">Esses dois drivers estruturam a leitura de base fixa, gap e velocidade de escala.</p>
+              </div>
+              <div class="editor-subcluster">
+                <div class="editor-subcluster-title">Leitura automática</div>
+                ${this.renderReadonlyField("Progresso atual calculado", "engineProgressNowEditor", Formatters.percent(state.analytics.currentProgress), true)}
+                ${this.renderReadonlyField("Gap atual até a meta", "engineGapEditor", Formatters.currency(state.analytics.gapToGoal), true)}
+                ${this.renderReadonlyField("Dependência atual da consultoria", "engineDependencyEditor", Formatters.percent(state.analytics.currentConsultingDependency), true)}
+                ${this.renderReadonlyField("Virada de escala", "engineScaleStageEditor", state.analytics.scaleStage?.periodLabel || "-", true)}
+              </div>
+            </div>
+          </section>
+        `;
+      },
+
+      renderStagesSection(state) {
+        dom.quartisEditor.innerHTML = state.engine.stages.map((stage, index) => {
+          const stageView = state.analytics.stageMix[index];
+          return `
+            <section class="editor-cluster">
+              <div class="editor-cluster-title" id="stageEditorTitle-${index}">${Utils.escapeHtml(stage.periodLabel || `Linha ${index + 1}`)}</div>
+              <div class="editor-subgrid">
+                <div class="editor-subcluster">
+                  <div class="editor-subcluster-title">Entradas do marco</div>
+                  ${this.renderTextField("Rótulo do período", "stages", "periodLabel", stage.periodLabel, true, index)}
+                  ${this.renderTextField("Mês / referência", "stages", "periodMonth", stage.periodMonth, true, index)}
+                  ${this.renderNumberField("Clientes para cálculo", "stages", "clientCount", stage.clientCount, true, index, 1)}
+                  ${this.renderNumberField("Ticket médio por cliente", "stages", "avgTicket", stage.avgTicket, true, index, 100)}
+                  ${this.renderTextField("Rótulo exibido de clientes (opcional)", "stages", "clientLabel", stage.clientLabel, true, index)}
+                  ${this.renderSelectField("Tom do foco", "stages", "tone", stage.tone, [
+                    { value: "neutral", label: "Neutro" },
+                    { value: "amber", label: "Âmbar" },
+                    { value: "blue", label: "Azul" },
+                    { value: "green", label: "Verde" }
+                  ], true, index)}
+                  ${this.renderTextField("Foco principal", "stages", "focus", stage.focus, true, index)}
+                </div>
+                <div class="editor-subcluster">
+                  <div class="editor-subcluster-title">Leitura automática</div>
+                  ${this.renderReadonlyField("BPO mensal calculado", `stageBpoEditor-${index}`, Formatters.currency(stageView.bpoTech), true)}
+                  ${this.renderReadonlyField("Total mensal calculado", `quartilTotalEditor-${index}`, Formatters.currency(stageView.totalMes), true)}
+                  ${this.renderReadonlyField("Mix BPO nesta etapa", `stageMixEditor-${index}`, Formatters.percent(stageView.bpoShare), true)}
+                  ${this.renderReadonlyField("Impacto vs etapa anterior", `stageDeltaEditor-${index}`, index === 0 ? "Base atual" : Formatters.currencyDeltaCompact(stageView.deltaFromPrevious), true)}
+                  ${this.renderReadonlyField("Progresso da meta nesta etapa", `stageProgressEditor-${index}`, Formatters.percent(stageView.progressPercent), true)}
+                  ${this.renderReadonlyField(
+                    "Impacto de +1 cliente nesta etapa",
+                    `stageImpactEditor-${index}`,
+                    `+${Formatters.currency(stage.avgTicket)} • ${Formatters.progressImpact(CalculationEngine.incrementalProgressPercent(stage.avgTicket, state.engine.goalRevenue))}`,
+                    true
+                  )}
+                </div>
+              </div>
+            </section>
+          `;
+        }).join("");
+      },
+
+      renderReinvestmentSection(state) {
+        const noteCluster = `
+          <section class="editor-cluster is-wide">
+            <div class="editor-cluster-title">Nota operacional</div>
+            ${this.renderTextareaField("Texto da observação", "root", "reinvestmentNote", state.reinvestmentNote, true)}
+          </section>
+        `;
+
+        const rules = state.reinvestmentSettings.map((item, index) => {
+          const linkedStage = state.analytics.stageMix.find((stage) => stage.id === item.stageId) || state.analytics.stageMix[0];
+          return `
+            <section class="editor-cluster">
+              <div class="editor-cluster-title" id="reinvestmentEditorTitle-${index}">${Utils.escapeHtml(item.period || `Faixa ${index + 1}`)}</div>
+              <div class="editor-subgrid">
+                <div class="editor-subcluster">
+                  <div class="editor-subcluster-title">Regra da faixa</div>
+                  ${this.renderTextField("Período exibido", "reinvestmentSettings", "period", item.period, true, index)}
+                  ${this.renderSelectField(
+                    "Etapa vinculada",
+                    "reinvestmentSettings",
+                    "stageId",
+                    item.stageId,
+                    state.engine.stages.map((stage) => ({
+                      value: stage.id,
+                      label: `${stage.periodLabel} (${stage.periodMonth})`
+                    })),
+                    true,
+                    index,
+                    `id="reinvestmentStageSelect-${index}"`
+                  )}
+                  ${this.renderNumberField("Percentual mínimo do BPO", "reinvestmentSettings", "minPercent", item.minPercent, true, index, 0.1)}
+                  ${this.renderNumberField("Percentual máximo do BPO", "reinvestmentSettings", "maxPercent", item.maxPercent, true, index, 0.1)}
+                </div>
+                <div class="editor-subcluster">
+                  <div class="editor-subcluster-title">Resultado calculado</div>
+                  ${this.renderReadonlyField("Receita BPO da etapa vinculada", `reinvestmentBaseEditor-${index}`, Formatters.currency(linkedStage?.bpoTech || 0), true)}
+                  ${this.renderReadonlyField("Faixa calculada automaticamente", `reinvestmentRangeEditor-${index}`, state.reinvestment[index]?.display || "-", true)}
+                  <p class="helper-text">A faixa monetária muda automaticamente conforme o BPO do marco selecionado e os percentuais definidos aqui.</p>
+                </div>
+              </div>
+            </section>
+          `;
+        }).join("");
+
+        dom.reinvestmentEditor.innerHTML = noteCluster + rules;
+      },
+
+      updateStateFromField(target, runtime) {
+        const section = target.dataset.section;
+        const key = target.dataset.key;
+        const rawIndex = target.dataset.index;
+        const index = rawIndex === undefined ? null : Number(rawIndex);
+        let value = target.value;
+
+        if (target.dataset.valueType === "number") {
+          value = Utils.numberOrZero(value);
+        }
+
+        if (section === "reinvestmentSettings" && (key === "minPercent" || key === "maxPercent")) {
+          value = Utils.clamp(Utils.numberOrZero(value), 0, 100);
+        }
+
+        if (section === "metadata") {
+          runtime.state.metadata[key] = value;
+        } else if (section === "engine") {
+          runtime.state.engine[key] = value;
+        } else if (section === "stages" && index !== null) {
+          runtime.state.engine.stages[index][key] = value;
+        } else if (section === "reinvestmentSettings" && index !== null) {
+          runtime.state.reinvestmentSettings[index][key] = value;
+        } else if (section === "root") {
+          runtime.state[key] = value;
+        }
+
+        runtime.state = StateNormalizer.normalizeState(runtime.state);
+      },
+
+      syncEditorInputValues(state, section, rawIndex) {
+        const index = rawIndex === undefined ? null : Number(rawIndex);
+        const selector = index === null || Number.isNaN(index)
+          ? `[data-section="${section}"][data-key]`
+          : `[data-section="${section}"][data-key][data-index="${index}"]`;
+
+        document.querySelectorAll(selector).forEach((element) => {
+          if (!("value" in element)) {
+            return;
+          }
+          const value = this.getEditorFieldValue(state, section, element.dataset.key, element.dataset.index);
+          if (value === undefined || value === null) {
+            return;
+          }
+          const normalizedValue = typeof value === "number" ? String(value) : value;
+          if (element.value !== normalizedValue) {
+            element.value = normalizedValue;
+          }
+        });
+      },
+
+      syncDynamicArtifacts(state) {
+        Utils.setText("engineProgressNowEditor", Formatters.percent(state.analytics.currentProgress));
+        Utils.setText("engineGapEditor", Formatters.currency(state.analytics.gapToGoal));
+        Utils.setText("engineDependencyEditor", Formatters.percent(state.analytics.currentConsultingDependency));
+        Utils.setText("engineScaleStageEditor", state.analytics.scaleStage?.periodLabel || "-");
+
+        state.analytics.stageMix.forEach((stage, index) => {
+          Utils.setText(`stageEditorTitle-${index}`, stage.periodLabel || `Linha ${index + 1}`);
+          Utils.setText(`stageBpoEditor-${index}`, Formatters.currency(stage.bpoTech));
+          Utils.setText(`quartilTotalEditor-${index}`, Formatters.currency(stage.totalMes));
+          Utils.setText(`stageMixEditor-${index}`, Formatters.percent(stage.bpoShare));
+          Utils.setText(`stageDeltaEditor-${index}`, index === 0 ? "Base atual" : Formatters.currencyDeltaCompact(stage.deltaFromPrevious));
+          Utils.setText(`stageProgressEditor-${index}`, Formatters.percent(stage.progressPercent));
+          Utils.setText(
+            `stageImpactEditor-${index}`,
+            `+${Formatters.currency(state.engine.stages[index].avgTicket)} • ${Formatters.progressImpact(
+              CalculationEngine.incrementalProgressPercent(state.engine.stages[index].avgTicket, state.engine.goalRevenue)
+            )}`
+          );
+        });
+
+        state.reinvestmentSettings.forEach((item, index) => {
+          const linkedStage = state.analytics.stageMix.find((stage) => stage.id === item.stageId);
+          Utils.setText(`reinvestmentEditorTitle-${index}`, item.period || `Faixa ${index + 1}`);
+          Utils.setText(`reinvestmentBaseEditor-${index}`, Formatters.currency(linkedStage?.bpoTech || 0));
+          Utils.setText(`reinvestmentRangeEditor-${index}`, state.reinvestment[index]?.display || "-");
+        });
+
+        document.querySelectorAll('[data-section="reinvestmentSettings"][data-key="stageId"]').forEach((select) => {
+          if (!(select instanceof HTMLSelectElement)) {
+            return;
+          }
+          const selectIndex = Number(select.dataset.index);
+          const currentValue = state.reinvestmentSettings[selectIndex]?.stageId || "";
+          select.innerHTML = state.engine.stages.map((stage) => `
+            <option value="${Utils.escapeHtml(stage.id)}"${stage.id === currentValue ? " selected" : ""}>${Utils.escapeHtml(`${stage.periodLabel} (${stage.periodMonth})`)}</option>
+          `).join("");
+          if (select.value !== currentValue) {
+            select.value = currentValue;
+          }
+        });
+      },
+
+      getEditorFieldValue(state, section, key, rawIndex) {
+        const index = rawIndex === undefined ? null : Number(rawIndex);
+        if (section === "metadata") {
+          return state.metadata?.[key];
+        }
+        if (section === "engine") {
+          return state.engine?.[key];
+        }
+        if (section === "stages" && index !== null && !Number.isNaN(index)) {
+          return state.engine?.stages?.[index]?.[key];
+        }
+        if (section === "reinvestmentSettings" && index !== null && !Number.isNaN(index)) {
+          return state.reinvestmentSettings?.[index]?.[key];
+        }
+        if (section === "root") {
+          return state[key];
+        }
+        return undefined;
+      },
+
+      buildFeedbackMessage(target, state) {
+        const label = target.closest(".field")?.querySelector(".field-label")?.textContent?.trim() || "Campo";
+        const section = target.dataset.section;
+        const stageIndex = Number(target.dataset.index);
+        const stageLabel = !Number.isNaN(stageIndex) ? state.engine.stages[stageIndex]?.periodLabel : "";
+        const prefix = stageLabel ? `${stageLabel}: ${label}` : label;
+
+        if (section === "metadata") {
+          return `${prefix} atualizado. Narrativa, cabeçalhos e leitura executiva foram ajustados.`;
+        }
+
+        if (section === "reinvestmentSettings" || section === "root") {
+          return `${prefix} atualizado. Faixas de reinvestimento e leitura financeira foram recalculadas.`;
+        }
+
+        return `${prefix} atualizado. KPIs, curva, progresso e quartis foram recalculados automaticamente.`;
+      },
+
+      showFeedback(message, runtime) {
+        Utils.setText(dom.editorFeedbackText, message);
+        dom.editorFeedback.classList.add("is-live");
+        clearTimeout(runtime.feedbackTimer);
+        runtime.feedbackTimer = setTimeout(() => {
+          dom.editorFeedback.classList.remove("is-live");
+        }, 1400);
+      },
+
+      renderReadonlyField(label, id, value, isWide = false) {
+        return `
+          <div class="field${isWide ? " is-wide" : ""}">
+            <span class="field-label">${Utils.escapeHtml(label)}</span>
+            <div class="readonly-pill" id="${Utils.escapeHtml(id)}">${Utils.escapeHtml(value ?? "-")}</div>
+          </div>
+        `;
+      },
+
+      renderTextField(label, section, key, value, isWide = false, index = null) {
+        return `
+          <label class="field${isWide ? " is-wide" : ""}">
+            <span class="field-label">${Utils.escapeHtml(label)}</span>
+            <input type="text" ${this.fieldDataAttrs(section, key, index)} value="${Utils.escapeHtml(value ?? "")}">
+          </label>
+        `;
+      },
+
+      renderTextareaField(label, section, key, value, isWide = false, index = null) {
+        return `
+          <label class="field${isWide ? " is-wide" : ""}">
+            <span class="field-label">${Utils.escapeHtml(label)}</span>
+            <textarea ${this.fieldDataAttrs(section, key, index)}>${Utils.escapeHtml(value ?? "")}</textarea>
+          </label>
+        `;
+      },
+
+      renderNumberField(label, section, key, value, isWide = false, index = null, step = 1000) {
+        return `
+          <label class="field field-compact${isWide ? " is-wide" : ""}">
+            <span class="field-label">${Utils.escapeHtml(label)}</span>
+            <input type="number" min="0" step="${step}" ${this.fieldDataAttrs(section, key, index, "number")} value="${Utils.escapeHtml(value ?? 0)}">
+          </label>
+        `;
+      },
+
+      renderSelectField(label, section, key, currentValue, options, isWide = false, index = null, extraAttrs = "") {
+        const optionsMarkup = options.map((option) => `
+          <option value="${Utils.escapeHtml(option.value)}"${option.value === currentValue ? " selected" : ""}>${Utils.escapeHtml(option.label)}</option>
+        `).join("");
+
+        return `
+          <label class="field field-compact${isWide ? " is-wide" : ""}">
+            <span class="field-label">${Utils.escapeHtml(label)}</span>
+            <select ${this.fieldDataAttrs(section, key, index)} ${extraAttrs}>
+              ${optionsMarkup}
+            </select>
+          </label>
+        `;
+      },
+
+      fieldDataAttrs(section, key, index = null, valueType = "") {
+        const indexAttr = index === null ? "" : ` data-index="${index}"`;
+        const valueTypeAttr = valueType ? ` data-value-type="${valueType}"` : "";
+        return `data-section="${section}" data-key="${key}"${indexAttr}${valueTypeAttr}`;
+      }
+    };
+
+    const ChartUX = {
+      bind(state) {
+        this.hide();
+        dom.growthChart.querySelectorAll("[data-chart-stage-index]").forEach((zone) => {
+          zone.addEventListener("mouseenter", (event) => this.show(event, state));
+          zone.addEventListener("mousemove", (event) => this.move(event));
+          zone.addEventListener("mouseleave", () => this.hide());
+          zone.addEventListener("focus", (event) => this.show(event, state));
+          zone.addEventListener("blur", () => this.hide());
+        });
+      },
+
+      show(event, state) {
+        const target = event.currentTarget;
+        const index = Number(target.dataset.chartStageIndex);
+        const stage = state.analytics.stageMix[index];
+        if (!stage) {
+          return;
+        }
+
+        dom.chartTooltip.innerHTML = `
+          <div class="chart-tooltip-title">
+            <strong>${Utils.escapeHtml(stage.periodLabel || "")}</strong>
+            <span>${Utils.escapeHtml(stage.periodMonth || "")}</span>
+          </div>
+          <div class="chart-tooltip-grid">
+            <div class="chart-tooltip-row"><span>Total mensal</span><strong>${Utils.escapeHtml(Formatters.currency(stage.totalMes))}</strong></div>
+            <div class="chart-tooltip-row"><span>Consultoria fixa</span><strong>${Utils.escapeHtml(Formatters.currency(stage.consultoria))}</strong></div>
+            <div class="chart-tooltip-row"><span>BPO / Tech</span><strong>${Utils.escapeHtml(Formatters.currency(stage.bpoTech))}</strong></div>
+            <div class="chart-tooltip-row"><span>Participação BPO</span><strong>${Utils.escapeHtml(Formatters.percent(stage.bpoShare))}</strong></div>
+            <div class="chart-tooltip-row"><span>Clientes BPO</span><strong>${Utils.escapeHtml(stage.clientesBpo || "-")}</strong></div>
+            <div class="chart-tooltip-row"><span>Progresso da meta</span><strong>${Utils.escapeHtml(Formatters.percent(stage.progressPercent))}</strong></div>
+            <div class="chart-tooltip-row"><span>${stage.index === 0 ? "Ponto de partida" : "Variação total"}</span><strong>${Utils.escapeHtml(stage.index === 0 ? "Base atual" : Formatters.currencyDeltaCompact(stage.deltaFromPrevious))}</strong></div>
+          </div>
+        `;
+        dom.chartTooltip.classList.add("is-visible");
+        dom.chartTooltip.setAttribute("aria-hidden", "false");
+        this.position(target, event);
+      },
+
+      move(event) {
+        if (!dom.chartTooltip.classList.contains("is-visible")) {
+          return;
+        }
+        this.position(event.currentTarget, event);
+      },
+
+      position(target, event) {
+        const frame = dom.chartTooltip.parentElement;
+        const frameRect = frame.getBoundingClientRect();
+        const targetRect = target.getBoundingClientRect();
+        const rawX = typeof event.clientX === "number"
+          ? event.clientX - frameRect.left
+          : targetRect.left + targetRect.width / 2 - frameRect.left;
+        const padding = Math.min(132, Math.max(frameRect.width / 2 - 12, 0));
+        const safeX = Utils.clamp(rawX, padding, Math.max(padding, frameRect.width - padding));
+        const safeY = Math.max(targetRect.top - frameRect.top + 8, 78);
+        dom.chartTooltip.style.left = `${safeX}px`;
+        dom.chartTooltip.style.top = `${safeY}px`;
+      },
+
+      hide() {
+        dom.chartTooltip.classList.remove("is-visible");
+        dom.chartTooltip.setAttribute("aria-hidden", "true");
+      }
+    };
+
+    const App = {
+      runtime: {
+        storageEnabled: Utils.checkStorageAvailability(),
+        state: null,
+        isDirty: false,
+        saveState: "saved",
+        autoSaveTimer: null,
+        feedbackTimer: null,
+        toastTimer: null
+      },
+
+      init() {
+        this.runtime.saveState = this.runtime.storageEnabled ? "saved" : "disabled";
+        this.runtime.state = DataGateway.loadInitialState(this.runtime.storageEnabled);
+        this.bindEvents();
+        this.renderAll();
+      },
+
+      bindEvents() {
+        dom.exportBtn.addEventListener("click", () => this.exportState());
+        dom.resetBtn.addEventListener("click", () => this.resetState());
+        dom.importInput.addEventListener("change", (event) => this.handleImport(event));
+        dom.toggleEditorBtn.addEventListener("click", () => this.toggleEditor());
+        dom.closeEditorBtn.addEventListener("click", () => this.closeEditor());
+        dom.editorBackdrop.addEventListener("click", () => this.closeEditor());
+        document.body.addEventListener("input", (event) => this.handleFieldInput(event));
+        document.body.addEventListener("change", (event) => this.handleFieldInput(event));
+        document.addEventListener("keydown", (event) => this.handleGlobalKeydown(event));
+      },
+
+      renderAll() {
+        DashboardView.renderDisplay(this.runtime.state);
+        EditorView.renderAll(this.runtime.state);
+        DashboardView.updateStorageStatus(this.runtime);
+      },
+
+      renderDisplay() {
+        DashboardView.renderDisplay(this.runtime.state);
+        DashboardView.updateStorageStatus(this.runtime);
+      },
+
+      handleFieldInput(event) {
+        const target = event.target;
+        if (!EditorView.isManagedField(target)) {
+          return;
+        }
+
+        EditorView.applyFieldUpdate(target, this.runtime);
+        this.runtime.isDirty = true;
+        this.runtime.saveState = this.runtime.storageEnabled ? "saving" : "disabled";
+        this.renderDisplay();
+        this.queueAutoSave();
+      },
+
+      queueAutoSave(immediate = false) {
+        if (!this.runtime.storageEnabled) {
+          this.runtime.isDirty = true;
+          this.runtime.saveState = "disabled";
+          DashboardView.updateStorageStatus(this.runtime);
+          return;
+        }
+
+        clearTimeout(this.runtime.autoSaveTimer);
+        this.runtime.isDirty = true;
+        this.runtime.saveState = "saving";
+        DashboardView.updateStorageStatus(this.runtime);
+
+        const saveNow = () => {
+          this.runtime.state = StateNormalizer.normalizeState(this.runtime.state);
+          DataGateway.writeLocalStorage(this.runtime.state, this.runtime.storageEnabled);
+          this.runtime.isDirty = false;
+          this.runtime.saveState = "saved";
+          DashboardView.updateStorageStatus(this.runtime);
+        };
+
+        if (immediate) {
+          saveNow();
+          return;
+        }
+
+        this.runtime.autoSaveTimer = setTimeout(saveNow, 550);
+      },
+
+      exportState() {
+        const blob = new Blob([DataGateway.serialize(this.runtime.state)], { type: "application/json" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "dashboard-bpo-editavel.json";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(link.href);
+        this.showToast("Arquivo JSON exportado.");
+      },
+
+      resetState() {
+        clearTimeout(this.runtime.autoSaveTimer);
+        this.runtime.state = StateNormalizer.normalizeState(Utils.clone(DEFAULT_DATA));
+        DataGateway.removeLocalStorage(this.runtime.storageEnabled);
+        this.runtime.isDirty = false;
+        this.runtime.saveState = this.runtime.storageEnabled ? "saved" : "disabled";
+        this.renderAll();
+        this.showToast("Base restaurada para o padrão.");
+      },
+
+      async handleImport(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) {
+          return;
+        }
+
+        try {
+          const text = await file.text();
+          this.runtime.state = DataGateway.parseImportedText(text);
+          this.runtime.isDirty = false;
+          this.runtime.saveState = this.runtime.storageEnabled ? "saving" : "disabled";
+          this.renderAll();
+          this.queueAutoSave(true);
+          this.openEditor();
+          this.showToast("JSON importado com sucesso.");
+        } catch (error) {
+          this.showToast("Falha ao importar. Verifique se o arquivo é um JSON válido.");
+        } finally {
+          dom.importInput.value = "";
+        }
+      },
+
+      showToast(message) {
+        dom.toast.textContent = message;
+        dom.toast.classList.add("is-visible");
+        clearTimeout(this.runtime.toastTimer);
+        this.runtime.toastTimer = setTimeout(() => {
+          dom.toast.classList.remove("is-visible");
+        }, 2200);
+      },
+
+      toggleEditor() {
+        if (document.body.classList.contains("is-editor-open")) {
+          this.closeEditor();
+        } else {
+          this.openEditor();
+        }
+      },
+
+      openEditor() {
+        document.body.classList.add("is-editor-open");
+        dom.editorDrawer.setAttribute("aria-hidden", "false");
+        dom.toggleEditorBtn.textContent = "Fechar edição";
+      },
+
+      closeEditor() {
+        document.body.classList.remove("is-editor-open");
+        dom.editorDrawer.setAttribute("aria-hidden", "true");
+        dom.toggleEditorBtn.textContent = "Editar dashboard";
+      },
+
+      handleGlobalKeydown(event) {
+        if (event.key === "Escape" && document.body.classList.contains("is-editor-open")) {
+          this.closeEditor();
+        }
+      }
+    };
+
+    App.init();
+  </script>
+</body>
+</html>
